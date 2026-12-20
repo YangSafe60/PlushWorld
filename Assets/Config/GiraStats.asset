@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2e8fa12710b1bb49a67d75c45c973bd, type: 3}
+  m_Name: GiraStats
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Core.PlushStatsSO
+  walkSpeed: 4.6
+  runSpeed: 7.4
+  groundAcceleration: 34
+  airControlMultiplier: 0.4
+  turnSpeed: 10
+  jumpImpulse: 4.8
+  jumpSuspendStandingTime: 0.24
+  coyoteTime: 0.14
+  jumpBufferTime: 0.14
+  targetHipHeight: 0.29
+  hipHeightSpring: 520
+  hipHeightDamper: 45
+  uprightSpring: 2200
+  uprightDamper: 160
+  groundCheckRadius: 0.18
+  groundCheckDistance: 0.4
+  headUpwardAssist: 0.78
+  chestUpwardAssist: 0.45
+  headUprightTorque: 32
+  spineSpring: 680
+  spineDamper: 48
+  neckHeadSpring: 540
+  neckHeadDamper: 42
+  armSpring: 220
+  armDamper: 18
+  legSpring: 440
+  legDamper: 34
+  tailSpring: 30
+  tailDamper: 3.5
+  idleArmDropAngle: 52
+  strideFrequency: 2.6
+  legSwingAngle: 42
+  armSwingAngle: 35
+  waddleRollAngle: 8
+  dodgeImpulse: 7.8
+  dodgeUpwardHop: 2.6
+  dodgeSpinTorque: 42
+  dodgeDuration: 0.55
+  dodgeCooldown: 1.15
