@@ -5,27 +5,37 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using PlushWorld.Audio;
 using PlushWorld.Networking;
 
 namespace PlushWorld.UI
 {
     /// <summary>
-    /// Orchestrates all 5 PlushWorld Main Menu screens with smooth elastic transitions,
-    /// full Mouse + Keyboard + Gamepad navigation (New Input System),
-    /// 3D camera framing between Main Menu and Peluches customization, and Lobby/Arena launches.
+    /// Orchestrates all 5 PlushWorld Main Menu screens with smooth 3D workshop camera
+    /// transitions (`MenuCameraController`), live 5-character pedestal showcase
+    /// (`MenuCharacterShowcase`), Mouse + Keyboard + Gamepad navigation, and Lobby/Arena launches.
     /// </summary>
     public class MainMenuController : MonoBehaviour
     {
         private static readonly Color[] SkinPreviewColors =
         {
-            new Color(1.00f, 1.00f, 1.00f, 1f), // Padrão
-            new Color(0.70f, 0.90f, 1.00f, 1f), // Azul Céu
-            new Color(0.74f, 1.00f, 0.78f, 1f), // Menta
-            new Color(1.00f, 0.76f, 0.86f, 1f), // Rosa
-            new Color(1.00f, 0.82f, 0.62f, 1f), // Pêssego
-            new Color(0.84f, 0.76f, 1.00f, 1f), // Lavanda
-            new Color(0.70f, 1.00f, 0.96f, 1f), // Ciano
-            new Color(1.00f, 0.72f, 0.72f, 1f)  // Coral
+            new Color(1.00f, 1.00f, 1.00f, 1f),
+            new Color(0.70f, 0.90f, 1.00f, 1f),
+            new Color(0.74f, 1.00f, 0.78f, 1f),
+            new Color(1.00f, 0.76f, 0.86f, 1f),
+            new Color(1.00f, 0.82f, 0.62f, 1f),
+            new Color(0.84f, 0.76f, 1.00f, 1f),
+            new Color(0.70f, 1.00f, 0.96f, 1f),
+            new Color(1.00f, 0.72f, 0.72f, 1f)
+        };
+
+        private static readonly string[] CharacterShortNames =
+        {
+            "Gira (Girafa)",
+            "Bento (Urso)",
+            "Dino (Dinossauro)",
+            "Pipoca (Coelho)",
+            "Tico (Elefante)"
         };
 
         [Header("Panels")]
@@ -42,35 +52,32 @@ namespace PlushWorld.UI
         [SerializeField] private GameObject firstPeluchesButton;
         [SerializeField] private GameObject firstOptionsButton;
 
-        [Header("3D Mascot & Camera")]
-        [SerializeField] private MenuPlushMascot mascot;
+        [Header("3D Workshop Camera & Character Showcase")]
+        [SerializeField] private MenuCameraController cameraController;
+        [SerializeField] private MenuCharacterShowcase characterShowcase;
         [SerializeField] private CharacterRotator characterRotator;
-        [SerializeField] private Transform menuCameraTransform;
-        [SerializeField] private Vector3 mainCameraPos = new Vector3(-0.35f, 1.95f, -5.85f);
-        [SerializeField] private Vector3 mainCameraEuler = new Vector3(7f, 7f, 0f);
-        [SerializeField] private Vector3 wardrobeCameraPos = new Vector3(1.15f, 1.95f, -5.05f);
-        [SerializeField] private Vector3 wardrobeCameraEuler = new Vector3(6f, 2f, 0f);
 
-        [Header("TMP Labels")]
+        [Header("TMP Labels & Character Cards")]
         [SerializeField] private TMP_Text selectedColorLabel;
         [SerializeField] private TMP_Text topRightPlayerName;
+        [SerializeField] private Image[] characterCardBackgrounds;
 
-        private Vector3 _targetCamPos;
-        private Quaternion _targetCamRot;
         private int _selectedColorIndex;
+        private int _selectedCharacterIndex;
         private GameObject _activePanel;
 
-        public void ConfigureReferences(
+        public void ConfigureWorkshopReferences(
             GameObject mainPanel,
             GameObject modePopup,
             GameObject lobbies,
             GameObject peluches,
             GameObject options,
-            MenuPlushMascot plushMascot,
+            MenuCameraController camCtrl,
+            MenuCharacterShowcase showcase,
             CharacterRotator rotator,
-            Transform camTransform,
-            TMP_Text colorLbl,
+            TMP_Text selectedCharLbl,
             TMP_Text playerNameLbl,
+            Image[] charCardBgs,
             GameObject firstMainBtn = null,
             GameObject firstModeBtn = null,
             GameObject firstLobbiesBtn = null,
@@ -82,11 +89,12 @@ namespace PlushWorld.UI
             lobbiesPanel = lobbies;
             peluchesPanel = peluches;
             optionsPanel = options;
-            mascot = plushMascot;
+            cameraController = camCtrl;
+            characterShowcase = showcase;
             characterRotator = rotator;
-            menuCameraTransform = camTransform;
-            selectedColorLabel = colorLbl;
+            selectedColorLabel = selectedCharLbl;
             topRightPlayerName = playerNameLbl;
+            characterCardBackgrounds = charCardBgs;
             firstMainMenuButton = firstMainBtn;
             firstModeSelectButton = firstModeBtn;
             firstLobbiesButton = firstLobbiesBtn;
@@ -97,8 +105,31 @@ namespace PlushWorld.UI
         private void Awake()
         {
             _selectedColorIndex = Mathf.Clamp(OnlineSessionController.LocalColorIndex, 0, SkinPreviewColors.Length - 1);
-            _targetCamPos = mainCameraPos;
-            _targetCamRot = Quaternion.Euler(mainCameraEuler);
+            _selectedCharacterIndex = Mathf.Clamp(OnlineSessionController.LocalCharacterIndex, 0, CharacterShortNames.Length - 1);
+            SessionLaunchConfig.GetSavedPlayerName();
+        }
+
+        private void OnEnable()
+        {
+            SessionLaunchConfig.OnPlayerNameChanged += RefreshPlayerNameBadge;
+            if (OnlineMultiplayerManager.Instance != null)
+            {
+                OnlineMultiplayerManager.Instance.OnOnlineStatusChanged += HandleOnlineStatusChanged;
+            }
+        }
+
+        private void OnDisable()
+        {
+            SessionLaunchConfig.OnPlayerNameChanged -= RefreshPlayerNameBadge;
+            if (OnlineMultiplayerManager.Instance != null)
+            {
+                OnlineMultiplayerManager.Instance.OnOnlineStatusChanged -= HandleOnlineStatusChanged;
+            }
+        }
+
+        private void HandleOnlineStatusChanged(bool isOnline)
+        {
+            RefreshPlayerNameBadge(SessionLaunchConfig.GetSavedPlayerName());
         }
 
         private void Start()
@@ -106,33 +137,44 @@ namespace PlushWorld.UI
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 
+            RefreshPlayerNameBadge(SessionLaunchConfig.GetSavedPlayerName());
+
+            if (characterShowcase != null)
+            {
+                characterShowcase.ShowCharacterOnPedestal(_selectedCharacterIndex, triggerBounce: false);
+            }
+            UpdateCharacterCardVisuals(_selectedCharacterIndex);
+            ShowMainMenu();
+            if (cameraController != null) cameraController.SetView(MenuScreenView.MainMenu, immediate: true);
+        }
+
+        public void RefreshPlayerNameBadge(string playerName)
+        {
             if (topRightPlayerName != null)
             {
-                topRightPlayerName.text = string.IsNullOrWhiteSpace(OnlineSessionController.LocalPlayerName)
-                    ? "Player1"
-                    : OnlineSessionController.LocalPlayerName;
+                string safe = SessionLaunchConfig.SanitizePlayerName(playerName);
+                OnlineMultiplayerManager mgr = OnlineMultiplayerManager.Instance;
+                string statusLabel = mgr == null
+                    ? "Offline"
+                    : (mgr.IsOnlineReady ? "Online" : (mgr.IsInitializing ? "A ligar..." : "Offline"));
+                topRightPlayerName.text = $"● {safe}  |  {statusLabel}";
             }
-
-            ApplyPreviewColor(_selectedColorIndex);
-            ShowMainMenu();
         }
 
         private void Update()
         {
-            if (menuCameraTransform != null)
-            {
-                float dt = Time.unscaledDeltaTime;
-                menuCameraTransform.position = Vector3.Lerp(menuCameraTransform.position, _targetCamPos, dt * 5.5f);
-                menuCameraTransform.rotation = Quaternion.Slerp(menuCameraTransform.rotation, _targetCamRot, dt * 5.5f);
-            }
-
-            // Escape / Gamepad B returns from sub-screens to Main Menu
+            // Escape / Gamepad B returns from sub-screens to Main Menu (unless currently listening for a keybind!)
             if (_activePanel != null && _activePanel != mainMenuPanel)
             {
+                if (PlushWorld.Input.InputRebindManager.Instance != null && PlushWorld.Input.InputRebindManager.Instance.IsRebinding)
+                {
+                    return;
+                }
                 bool escPressed = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
                 bool bPressed = Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame;
                 if (escPressed || bPressed)
                 {
+                    AudioManager.Instance?.PlayUiBack();
                     ShowMainMenu();
                 }
             }
@@ -141,46 +183,88 @@ namespace PlushWorld.UI
         public void ShowMainMenu()
         {
             SetActivePanel(mainMenuPanel, firstMainMenuButton);
-            SetCameraTarget(mainCameraPos, mainCameraEuler);
+            if (cameraController != null) cameraController.SetView(MenuScreenView.MainMenu);
+            if (characterShowcase != null) characterShowcase.SetActiveScreen(MenuScreenView.MainMenu);
             if (characterRotator != null) characterRotator.SetRotationEnabled(false);
         }
 
         public void OpenModeSelect()
         {
             SetActivePanel(modeSelectPopup, firstModeSelectButton);
-            SetCameraTarget(mainCameraPos, mainCameraEuler);
+            if (cameraController != null) cameraController.SetView(MenuScreenView.ModeSelect);
+            if (characterShowcase != null)
+            {
+                characterShowcase.SetActiveScreen(MenuScreenView.ModeSelect);
+                characterShowcase.TriggerHeroBounce();
+            }
             if (characterRotator != null) characterRotator.SetRotationEnabled(false);
-            if (mascot != null) mascot.TriggerWaveOrJump();
         }
 
         public void OpenLobbies()
         {
             SetActivePanel(lobbiesPanel, firstLobbiesButton);
-            SetCameraTarget(mainCameraPos, mainCameraEuler);
+            if (cameraController != null) cameraController.SetView(MenuScreenView.Lobbies);
+            if (characterShowcase != null) characterShowcase.SetActiveScreen(MenuScreenView.Lobbies);
             if (characterRotator != null) characterRotator.SetRotationEnabled(false);
         }
 
         public void OpenPeluches()
         {
             SetActivePanel(peluchesPanel, firstPeluchesButton);
-            SetCameraTarget(wardrobeCameraPos, wardrobeCameraEuler);
+            if (cameraController != null) cameraController.SetView(MenuScreenView.Characters);
+            if (characterShowcase != null)
+            {
+                characterShowcase.SetActiveScreen(MenuScreenView.Characters);
+                characterShowcase.ShowCharacterOnPedestal(_selectedCharacterIndex, triggerBounce: true);
+            }
             if (characterRotator != null) characterRotator.SetRotationEnabled(true);
-            if (mascot != null) mascot.TriggerWaveOrJump();
+            UpdateCharacterCardVisuals(_selectedCharacterIndex);
         }
 
         public void OpenOptions()
         {
             SetActivePanel(optionsPanel, firstOptionsButton);
-            SetCameraTarget(mainCameraPos, mainCameraEuler);
-            if (characterRotator != null) characterRotator.SetRotationEnabled(false);
+            if (cameraController != null) cameraController.SetView(MenuScreenView.Options);
+            if (characterShowcase != null)
+            {
+                characterShowcase.SetActiveScreen(MenuScreenView.Options);
+                characterShowcase.ShowOptionsWrenchGira();
+            }
+            if (characterRotator != null)
+            {
+                characterRotator.SetRotationEnabled(false);
+                characterRotator.ResetRotation();
+            }
+        }
+
+        public void SelectCharacter(int index)
+        {
+            _selectedCharacterIndex = Mathf.Clamp(index, 0, CharacterShortNames.Length - 1);
+            OnlineSessionController.LocalCharacterIndex = _selectedCharacterIndex;
+            if (characterShowcase != null)
+            {
+                characterShowcase.ShowCharacterOnPedestal(_selectedCharacterIndex, triggerBounce: true);
+            }
+            UpdateCharacterCardVisuals(_selectedCharacterIndex);
+            AudioManager.Instance?.PlayUiEquip();
+        }
+
+        public void ConfirmSelectedCharacter()
+        {
+            OnlineSessionController.LocalCharacterIndex = _selectedCharacterIndex;
+            if (selectedColorLabel != null)
+            {
+                selectedColorLabel.text = $"Equipado: {CharacterShortNames[_selectedCharacterIndex]}!";
+            }
+            if (characterShowcase != null) characterShowcase.TriggerHeroBounce();
+            AudioManager.Instance?.PlayUiEquip();
         }
 
         public void SelectSkinColor(int index)
         {
             _selectedColorIndex = Mathf.Clamp(index, 0, SkinPreviewColors.Length - 1);
             OnlineSessionController.LocalColorIndex = _selectedColorIndex;
-            ApplyPreviewColor(_selectedColorIndex);
-            if (mascot != null) mascot.TriggerWaveOrJump();
+            if (characterShowcase != null) characterShowcase.TriggerHeroBounce();
         }
 
         public void RotatePreviewMascot()
@@ -190,14 +274,26 @@ namespace PlushWorld.UI
 
         public void LaunchLanLobby()
         {
-            OnlineSessionController.PendingAutoHost = false;
-            SceneManager.LoadScene(OnlineSessionController.LobbySceneName);
+            if (OnlineMultiplayerManager.Instance != null)
+            {
+                OnlineMultiplayerManager.Instance.StartLanHostAndEnterLobby();
+            }
+            else
+            {
+                SessionLaunchConfig.PrepareLanHost();
+                SceneManager.LoadScene(OnlineSessionController.LobbySceneName);
+            }
+        }
+
+        public void LaunchOnlineMultiplayer()
+        {
+            OpenLobbies();
         }
 
         public void LaunchLocalSplitScreen()
         {
-            OnlineSessionController.PendingAutoHost = false;
-            SceneManager.LoadScene("TestArena");
+            SessionLaunchConfig.PrepareHost();
+            SceneManager.LoadScene(OnlineSessionController.LobbySceneName);
         }
 
         public void QuitGame()
@@ -209,23 +305,23 @@ namespace PlushWorld.UI
 #endif
         }
 
-        private void ApplyPreviewColor(int index)
+        private void UpdateCharacterCardVisuals(int selectedIdx)
         {
-            if (mascot != null && index >= 0 && index < SkinPreviewColors.Length)
+            if (characterCardBackgrounds != null)
             {
-                mascot.SetTintColor(SkinPreviewColors[index]);
+                for (int i = 0; i < characterCardBackgrounds.Length; i++)
+                {
+                    if (characterCardBackgrounds[i] == null) continue;
+                    characterCardBackgrounds[i].color = i == selectedIdx
+                        ? new Color(1.00f, 0.87f, 0.42f, 1f)   // Warm golden stitched highlight
+                        : new Color(0.98f, 0.95f, 0.88f, 1f);  // Quilted cream
+                }
             }
 
-            if (selectedColorLabel != null && index >= 0 && index < NetworkPlushPlayer.AvailableColorNames.Length)
+            if (selectedColorLabel != null && selectedIdx >= 0 && selectedIdx < CharacterShortNames.Length)
             {
-                selectedColorLabel.text = $"Skin: {NetworkPlushPlayer.AvailableColorNames[index]}";
+                selectedColorLabel.text = $"Selecionado: {CharacterShortNames[selectedIdx]}";
             }
-        }
-
-        private void SetCameraTarget(Vector3 pos, Vector3 euler)
-        {
-            _targetCamPos = pos;
-            _targetCamRot = Quaternion.Euler(euler);
         }
 
         private void SetActivePanel(GameObject target, GameObject firstSelected)
@@ -259,7 +355,7 @@ namespace PlushWorld.UI
             {
                 elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / duration);
-                float scale = 0.90f + Mathf.Sin(t * Mathf.PI * 0.65f) * 0.115f;
+                float scale = 0.92f + Mathf.Sin(t * Mathf.PI * 0.65f) * 0.095f;
                 if (t >= 1f) scale = 1f;
                 panel.localScale = Vector3.one * scale;
                 yield return null;

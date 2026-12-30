@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using PlushWorld.Audio;
 
 namespace PlushWorld.UI
 {
@@ -60,7 +61,9 @@ namespace PlushWorld.UI
             GameObject indicator,
             AudioSource source,
             AudioClip hoverClip = null,
-            AudioClip clickAudioClip = null)
+            AudioClip clickAudioClip = null,
+            float customHoverScale = -1f,
+            float customWobbleAngle = -1f)
         {
             targetGraphic = graphic;
             stitchHighlight = stitchGroup;
@@ -68,6 +71,8 @@ namespace PlushWorld.UI
             audioSource = source;
             if (hoverClip != null) hoverPopClip = hoverClip;
             if (clickAudioClip != null) clickClip = clickAudioClip;
+            if (customHoverScale > 0f) hoverScale = customHoverScale;
+            if (customWobbleAngle >= 0f) wobbleAngle = customWobbleAngle;
         }
 
         private void Awake()
@@ -169,7 +174,19 @@ namespace PlushWorld.UI
             _isPressed = true;
             _wobbleAmplitude = wobbleAngle * 0.85f;
             _wobbleTimer = 0f;
-            PlayClip(clickClip != null ? clickClip : _fallbackClickClip, 1.0f);
+            if (GetComponent<UIButtonSound>() != null) return; // UIButtonSound handles click SFX cleanly without doubling
+            if (AudioManager.Instance != null)
+            {
+                bool isBack = name.IndexOf("Back", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                              name.IndexOf("Voltar", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                              name.IndexOf("Quit", System.StringComparison.OrdinalIgnoreCase) >= 0;
+                if (isBack) AudioManager.Instance.PlayUiBack();
+                else AudioManager.Instance.PlayUiClick();
+            }
+            else
+            {
+                PlayClip(clickClip != null ? clickClip : _fallbackClickClip, 1.0f);
+            }
         }
 
         public void OnPointerUp(PointerEventData eventData)
@@ -182,7 +199,11 @@ namespace PlushWorld.UI
             _wobbleTimer = 0f;
             _wobbleAmplitude = wobbleAngle;
             if (selectionIndicator != null) selectionIndicator.SetActive(true);
-            PlayClip(hoverPopClip != null ? hoverPopClip : _fallbackPopClip, Random.Range(0.95f, 1.06f));
+            if (GetComponent<UIButtonSound>() == null)
+            {
+                if (AudioManager.Instance != null) AudioManager.Instance.PlayUiHover();
+                else PlayClip(hoverPopClip != null ? hoverPopClip : _fallbackPopClip, Random.Range(0.95f, 1.06f));
+            }
             onHighlightEnter?.Invoke();
         }
 

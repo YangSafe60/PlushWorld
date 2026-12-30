@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 375dfceabcd979841ad674c0474b4524, type: 3}
+  m_Name: PlushCharacterCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Core.PlushCharacterCatalog
+  characters:
+  - id: gira
+    displayName: Gira
+    speciesLabel: Girafa
+    cardAccentColor: {r: 1, g: 0.86, b: 0.42, a: 1}
+    portraitSprite: {fileID: 21300000, guid: 301d604a902a15043a305c2cd36f7967, type: 3}
+    localPrefab: {fileID: 8431229215845876174, guid: 41cbcf5a3828266468dfe414d493f36c, type: 3}
+    networkPrefab: {fileID: 3550444966791738618, guid: 8df11affe9dcc3d48b3f29d2dafbc5ce, type: 3}
+  - id: bento
+    displayName: Bento
+    speciesLabel: Urso
+    cardAccentColor: {r: 0.88, g: 0.7, b: 0.54, a: 1}
+    portraitSprite: {fileID: 21300000, guid: 91e734d3688ccf246a66970e4ea862c3, type: 3}
+    localPrefab: {fileID: 8541338386314785582, guid: aa2a6cc8d4eae9449b8947bf37752c6e, type: 3}
+    networkPrefab: {fileID: 4629248967952787438, guid: 4baf8e7c04dfacf43b4e9bacf0adf8b8, type: 3}
+  - id: dino
+    displayName: Dino
+    speciesLabel: Dinossauro
+    cardAccentColor: {r: 0.6, g: 0.86, b: 0.6, a: 1}
+    portraitSprite: {fileID: 21300000, guid: 18da447e21e041242aa4404d0adc425d, type: 3}
+    localPrefab: {fileID: 6395158010392570709, guid: cb53fc54c438c384485e2370052b66e8, type: 3}
+    networkPrefab: {fileID: 5721664313425339289, guid: ea6137df290542042bbeb1f3a558d3f1, type: 3}
+  - id: pipoca
+    displayName: Pipoca
+    speciesLabel: Coelho
+    cardAccentColor: {r: 0.97, g: 0.8, b: 0.86, a: 1}
+    portraitSprite: {fileID: 21300000, guid: d6d997fb4a0abcd4b82f5c80f8d1683e, type: 3}
+    localPrefab: {fileID: 6691077305928859606, guid: 5da1a5e5c2fe372448d6804f4f4d10d7, type: 3}
+    networkPrefab: {fileID: 8260181391696892372, guid: ee8629fbb50f074408fbd17406743d62, type: 3}
+  - id: tico
+    displayName: Tico
+    speciesLabel: Elefante
+    cardAccentColor: {r: 0.7, g: 0.8, b: 0.91, a: 1}
+    portraitSprite: {fileID: 21300000, guid: 5ad759658f1787b4eb8470492c2dd4cc, type: 3}
+    localPrefab: {fileID: 1874351998129037387, guid: d278f9f0ef538864098df8eab3ec4239, type: 3}
+    networkPrefab: {fileID: 666325924908564033, guid: 2956b39b3a36f2f469a87953c997ba22, type: 3}

@@ -9,13 +9,16 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: d75ef2faba5bd3a4796cfb0b5fc29c02
   - enabled: 1
-    path: Assets/Scenes/LobbyArena.unity
+    path: Assets/Scenes/Lobby.unity
     guid: 2a5dd321e6b6e734cb2cfd07a8113448
   - enabled: 1
-    path: Assets/Scenes/Maps/Map_TheClawMachine.unity
+    path: Assets/Scenes/Map_TheClawMachine.unity
     guid: 470527bc597b4ba47934c450eb95f973
   - enabled: 1
-    path: Assets/Scenes/TestArena.unity
-    guid: 53544c5c980adfb4c878db4248185b03
+    path: Assets/Scenes/Map_BackyardNightmare.unity
+    guid: 294c871d1f456324fb0ff0bdbfc12230
+  - enabled: 1
+    path: Assets/Scenes/Map_PlushCircuit.unity
+    guid: 6857dfd1a0d72e34d98f38996d1f16f2
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

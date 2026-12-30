@@ -1,6 +1,8 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using PlushWorld.Audio;
+using PlushWorld.Networking;
 
 namespace PlushWorld.UI
 {
@@ -37,6 +39,7 @@ namespace PlushWorld.UI
         private static readonly string[] PhysicsLabels = { "Leve (8 it.)", "Estável (12 it.)", "Ultra (16 it.)" };
 
         [Header("Geral")]
+        [SerializeField] private TMP_InputField playerNameInput;
         [SerializeField] private TMP_Text languageValueText;
         [SerializeField] private Toggle showHintsToggle;
         [SerializeField] private Slider cameraSensSlider;
@@ -71,6 +74,7 @@ namespace PlushWorld.UI
         private int _fpsIndex;
         private int _physicsIndex = 1;
         private float _feedbackClearAt;
+        private float _nextSfxPreviewAt;
 
         public void ConfigureReferences(
             TMP_Text langVal, Toggle hintsTog, Slider camSensSl, TMP_Text camSensVal,
@@ -80,8 +84,10 @@ namespace PlushWorld.UI
             Toggle fsTog, TMP_Text resVal, TMP_Text qualVal, TMP_Text fpsVal, Toggle vsTog,
             TMP_Text physVal,
             TMP_Text feedback,
-            GameObject[] tabs, Image[] tabImgs)
+            GameObject[] tabs, Image[] tabImgs,
+            TMP_InputField nameInput = null)
         {
+            playerNameInput = nameInput;
             languageValueText = langVal;
             showHintsToggle = hintsTog;
             cameraSensSlider = camSensSl;
@@ -124,10 +130,23 @@ namespace PlushWorld.UI
 
         private void BindListeners()
         {
+            if (playerNameInput != null)
+            {
+                playerNameInput.onEndEdit.AddListener(OnPlayerNameEdited);
+            }
             if (cameraSensSlider != null) cameraSensSlider.onValueChanged.AddListener(OnCamSensChanged);
             if (masterVolumeSlider != null) masterVolumeSlider.onValueChanged.AddListener(OnMasterChanged);
             if (musicVolumeSlider != null) musicVolumeSlider.onValueChanged.AddListener(OnMusicChanged);
             if (sfxVolumeSlider != null) sfxVolumeSlider.onValueChanged.AddListener(OnSfxChanged);
+        }
+
+        private void OnPlayerNameEdited(string rawName)
+        {
+            string saved = SessionLaunchConfig.SavePlayerName(rawName, saveToDisk: true);
+            if (playerNameInput != null && playerNameInput.text != saved)
+            {
+                playerNameInput.SetTextWithoutNotify(saved);
+            }
         }
 
         public void SelectTab(int index)
@@ -184,6 +203,8 @@ namespace PlushWorld.UI
 
         public void ResetToDefaults()
         {
+            if (playerNameInput != null) playerNameInput.SetTextWithoutNotify(SessionLaunchConfig.DefaultPlayerName);
+            SessionLaunchConfig.SavePlayerName(SessionLaunchConfig.DefaultPlayerName, saveToDisk: false);
             _languageIndex = 0;
             if (showHintsToggle != null) showHintsToggle.isOn = true;
             if (cameraSensSlider != null) cameraSensSlider.value = 0.50f;
@@ -197,6 +218,7 @@ namespace PlushWorld.UI
             if (vsyncToggle != null) vsyncToggle.isOn = true;
             _physicsIndex = 1;
 
+            PlushWorld.Input.InputRebindManager.Instance?.ResetAllBindingsToDefaults();
             RefreshAllLabels();
             SaveAndApply();
             ShowFeedback("Predefinições restauradas!");
@@ -204,6 +226,14 @@ namespace PlushWorld.UI
 
         public void SaveAndApply()
         {
+            string playerName = playerNameInput != null
+                ? SessionLaunchConfig.SavePlayerName(playerNameInput.text, saveToDisk: false)
+                : SessionLaunchConfig.GetSavedPlayerName();
+            if (playerNameInput != null && playerNameInput.text != playerName)
+            {
+                playerNameInput.SetTextWithoutNotify(playerName);
+            }
+
             bool hints = showHintsToggle == null || showHintsToggle.isOn;
             float camSens = cameraSensSlider != null ? cameraSensSlider.value : 0.50f;
             float master = masterVolumeSlider != null ? masterVolumeSlider.value : 0.80f;
@@ -226,12 +256,15 @@ namespace PlushWorld.UI
             PlayerPrefs.SetInt(KeyPhysicsMode, _physicsIndex);
             PlayerPrefs.Save();
 
-            ApplyRuntimeSettings(master, fs, vsync);
+            ApplyRuntimeSettings(master, music, sfx, fs, vsync);
             ShowFeedback("Alterações guardadas!");
         }
 
         public void LoadAndApply()
         {
+            string savedName = SessionLaunchConfig.GetSavedPlayerName();
+            if (playerNameInput != null) playerNameInput.SetTextWithoutNotify(savedName);
+
             _languageIndex = Mathf.Clamp(PlayerPrefs.GetInt(KeyLanguage, 0), 0, LanguageLabels.Length - 1);
             bool hints = PlayerPrefs.GetInt(KeyShowHints, 1) == 1;
             float camSens = PlayerPrefs.GetFloat(KeyCamSens, 0.50f);
@@ -254,12 +287,18 @@ namespace PlushWorld.UI
             if (vsyncToggle != null) vsyncToggle.SetIsOnWithoutNotify(vsync);
 
             RefreshAllLabels();
-            ApplyRuntimeSettings(master, fs, vsync);
+            ApplyRuntimeSettings(master, music, sfx, fs, vsync);
         }
 
-        private void ApplyRuntimeSettings(float masterVol, bool fullscreen, bool vsync)
+        private void ApplyRuntimeSettings(float masterVol, float musicVol, float sfxVol, bool fullscreen, bool vsync)
         {
             AudioListener.volume = Mathf.Clamp01(masterVol);
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.SetMasterVolume(masterVol);
+                AudioManager.Instance.SetMusicVolume(musicVol);
+                AudioManager.Instance.SetSfxVolume(sfxVol);
+            }
             var res = ResolutionOptions[_resolutionIndex];
             Screen.SetResolution(res.w, res.h, fullscreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed);
             QualitySettings.vSyncCount = vsync ? 1 : 0;
@@ -284,19 +323,33 @@ namespace PlushWorld.UI
 
         private void OnMasterChanged(float val)
         {
+            PlayerPrefs.SetFloat(KeyMasterVol, val);
             AudioListener.volume = val;
+            AudioManager.Instance?.SetMasterVolume(val);
             if (masterVolumeValue != null) masterVolumeValue.text = $"{Mathf.RoundToInt(val * 100f)}%";
+            PlaySliderPreviewClick();
         }
 
         private void OnMusicChanged(float val)
         {
+            PlayerPrefs.SetFloat(KeyMusicVol, val);
+            AudioManager.Instance?.SetMusicVolume(val);
             if (musicVolumeValue != null) musicVolumeValue.text = $"{Mathf.RoundToInt(val * 100f)}%";
         }
 
         private void OnSfxChanged(float val)
         {
             PlayerPrefs.SetFloat(KeySfxVol, val);
+            AudioManager.Instance?.SetSfxVolume(val);
             if (sfxVolumeValue != null) sfxVolumeValue.text = $"{Mathf.RoundToInt(val * 100f)}%";
+            PlaySliderPreviewClick();
+        }
+
+        private void PlaySliderPreviewClick()
+        {
+            if (Time.unscaledTime < _nextSfxPreviewAt) return;
+            _nextSfxPreviewAt = Time.unscaledTime + 0.16f;
+            AudioManager.Instance?.PlayUiClick();
         }
 
         private void RefreshAllLabels()

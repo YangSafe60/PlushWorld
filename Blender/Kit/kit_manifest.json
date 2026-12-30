@@ -1,0 +1,514 @@
+{
+  "categories": {
+    "Architecture": [
+      {
+        "name": "Wall_Modular_4m",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Architecture\\Wall_Modular_4m.fbx",
+        "parts": 1,
+        "tris": 1620
+      },
+      {
+        "name": "Wall_Upper_4m",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Architecture\\Wall_Upper_4m.fbx",
+        "parts": 1,
+        "tris": 1080
+      },
+      {
+        "name": "Pillar_Industrial_Yellow",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Architecture\\Pillar_Industrial_Yellow.fbx",
+        "parts": 1,
+        "tris": 1324
+      },
+      {
+        "name": "Pipe_Straight_2m",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Architecture\\Pipe_Straight_2m.fbx",
+        "parts": 1,
+        "tris": 1568
+      },
+      {
+        "name": "Pipe_Corner_90",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Architecture\\Pipe_Corner_90.fbx",
+        "parts": 1,
+        "tris": 2216
+      },
+      {
+        "name": "Pipe_TJunction",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Architecture\\Pipe_TJunction.fbx",
+        "parts": 1,
+        "tris": 3212
+      },
+      {
+        "name": "Pipe_Bracket",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Architecture\\Pipe_Bracket.fbx",
+        "parts": 1,
+        "tris": 2040
+      },
+      {
+        "name": "Ceiling_Truss_4m",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Architecture\\Ceiling_Truss_4m.fbx",
+        "parts": 1,
+        "tris": 2916
+      },
+      {
+        "name": "Skylight_Frame",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Architecture\\Skylight_Frame.fbx",
+        "parts": 1,
+        "tris": 1904
+      },
+      {
+        "name": "Roof_Panel_4x4",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Architecture\\Roof_Panel_4x4.fbx",
+        "parts": 1,
+        "tris": 176
+      },
+      {
+        "name": "Floor_FactoryTiles",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Architecture\\Floor_FactoryTiles.fbx",
+        "parts": 1,
+        "tris": 220
+      },
+      {
+        "name": "Mat_CentralArena_Circular",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Architecture\\Mat_CentralArena_Circular.fbx",
+        "parts": 1,
+        "tris": 3816
+      },
+      {
+        "name": "Overhead_Crane_Yellow",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Architecture\\Overhead_Crane_Yellow.fbx",
+        "parts": 1,
+        "tris": 3220
+      }
+    ],
+    "Lighting_Signage": [
+      {
+        "name": "Lamp_Industrial_Hanging",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Lighting_Signage\\Lamp_Industrial_Hanging.fbx",
+        "parts": 1,
+        "tris": 2968
+      },
+      {
+        "name": "Lamp_Wall_Sconce",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Lighting_Signage\\Lamp_Wall_Sconce.fbx",
+        "parts": 1,
+        "tris": 2516
+      },
+      {
+        "name": "Sign_Frame_Large",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Lighting_Signage\\Sign_Frame_Large.fbx",
+        "parts": 1,
+        "tris": 1376
+      },
+      {
+        "name": "Sign_Frame_Small",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Lighting_Signage\\Sign_Frame_Small.fbx",
+        "parts": 1,
+        "tris": 1376
+      }
+    ],
+    "Gameplay_Interactive": [
+      {
+        "name": "Trampoline_Round",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Gameplay_Interactive\\Trampoline_Round.fbx",
+        "parts": 1,
+        "tris": 6524
+      },
+      {
+        "name": "Conveyor_Straight_2m",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Gameplay_Interactive\\Conveyor_Straight_2m.fbx",
+        "parts": 1,
+        "tris": 2320
+      },
+      {
+        "name": "Conveyor_Curve_90",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Gameplay_Interactive\\Conveyor_Curve_90.fbx",
+        "parts": 1,
+        "tris": 2932
+      },
+      {
+        "name": "Conveyor_Tunnel",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Gameplay_Interactive\\Conveyor_Tunnel.fbx",
+        "parts": 1,
+        "tris": 3384
+      },
+      {
+        "name": "Button_Start_Giant",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Gameplay_Interactive\\Button_Start_Giant.fbx",
+        "parts": 3,
+        "tris": 4684
+      },
+      {
+        "name": "Fan_Industrial_Giant",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Gameplay_Interactive\\Fan_Industrial_Giant.fbx",
+        "parts": 3,
+        "tris": 11748
+      },
+      {
+        "name": "Claw_Grabber_3Prong",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Gameplay_Interactive\\Claw_Grabber_3Prong.fbx",
+        "parts": 6,
+        "tris": 6096
+      },
+      {
+        "name": "Platform_Modular_2x2",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Gameplay_Interactive\\Platform_Modular_2x2.fbx",
+        "parts": 1,
+        "tris": 2012
+      },
+      {
+        "name": "Ramp_Wide",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Gameplay_Interactive\\Ramp_Wide.fbx",
+        "parts": 1,
+        "tris": 740
+      },
+      {
+        "name": "Railing_Yellow_2m",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Gameplay_Interactive\\Railing_Yellow_2m.fbx",
+        "parts": 1,
+        "tris": 1836
+      },
+      {
+        "name": "Railing_Corner",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Gameplay_Interactive\\Railing_Corner.fbx",
+        "parts": 1,
+        "tris": 2364
+      },
+      {
+        "name": "Floor_Pad_Numbered",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Gameplay_Interactive\\Floor_Pad_Numbered.fbx",
+        "parts": 1,
+        "tris": 848
+      },
+      {
+        "name": "MapSelector_Station",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Gameplay_Interactive\\MapSelector_Station.fbx",
+        "parts": 5,
+        "tris": 2664
+      },
+      {
+        "name": "Vestiario_Station",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Gameplay_Interactive\\Vestiario_Station.fbx",
+        "parts": 7,
+        "tris": 6260
+      },
+      {
+        "name": "StartPlatform_Complete",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Gameplay_Interactive\\StartPlatform_Complete.fbx",
+        "parts": 5,
+        "tris": 15684
+      },
+      {
+        "name": "FoamPit_Complete",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Gameplay_Interactive\\FoamPit_Complete.fbx",
+        "parts": 3,
+        "tris": 13644
+      }
+    ],
+    "Factory_Props": [
+      {
+        "name": "Box_Cardboard_Closed",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Factory_Props\\Box_Cardboard_Closed.fbx",
+        "parts": 1,
+        "tris": 372
+      },
+      {
+        "name": "Box_Cardboard_Open",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Factory_Props\\Box_Cardboard_Open.fbx",
+        "parts": 1,
+        "tris": 1428
+      },
+      {
+        "name": "Pallet_Wood",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Factory_Props\\Pallet_Wood.fbx",
+        "parts": 1,
+        "tris": 1776
+      },
+      {
+        "name": "Barrel_Industrial",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Factory_Props\\Barrel_Industrial.fbx",
+        "parts": 1,
+        "tris": 3392
+      },
+      {
+        "name": "Locker_Industrial",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Factory_Props\\Locker_Industrial.fbx",
+        "parts": 1,
+        "tris": 1712
+      },
+      {
+        "name": "Shelf_PlushDisplay_Unit",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Factory_Props\\Shelf_PlushDisplay_Unit.fbx",
+        "parts": 1,
+        "tris": 2800
+      },
+      {
+        "name": "Plush_DisplayBox",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Factory_Props\\Plush_DisplayBox.fbx",
+        "parts": 4,
+        "tris": 1256
+      },
+      {
+        "name": "Coin_Arcade_Giant",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Factory_Props\\Coin_Arcade_Giant.fbx",
+        "parts": 1,
+        "tris": 3428
+      },
+      {
+        "name": "Foam_Block_Soft",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Factory_Props\\Foam_Block_Soft.fbx",
+        "parts": 1,
+        "tris": 840
+      }
+    ],
+    "Props": [
+      {
+        "name": "Plush_Prop_Bear",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Props\\Plush_Prop_Bear.fbx",
+        "parts": 1,
+        "tris": 4392
+      },
+      {
+        "name": "Plush_Prop_Bunny",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Props\\Plush_Prop_Bunny.fbx",
+        "parts": 1,
+        "tris": 4656
+      },
+      {
+        "name": "Plush_Prop_Dino",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Props\\Plush_Prop_Dino.fbx",
+        "parts": 1,
+        "tris": 3768
+      },
+      {
+        "name": "Plush_Cushion",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Props\\Plush_Cushion.fbx",
+        "parts": 1,
+        "tris": 1600
+      },
+      {
+        "name": "FoamCube_Soft",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\Props\\FoamCube_Soft.fbx",
+        "parts": 1,
+        "tris": 188
+      }
+    ],
+    "ClawMachine": [
+      {
+        "name": "ClawMachine_Frame_And_Glass",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ClawMachine\\ClawMachine_Frame_And_Glass.fbx",
+        "parts": 8,
+        "tris": 34780
+      },
+      {
+        "name": "Claw_Gantry_XY_Giant",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ClawMachine\\Claw_Gantry_XY_Giant.fbx",
+        "parts": 9,
+        "tris": 17404
+      },
+      {
+        "name": "Coin_Platform_Raised",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ClawMachine\\Coin_Platform_Raised.fbx",
+        "parts": 1,
+        "tris": 6712
+      },
+      {
+        "name": "Sign_PrizeDrop_Neon",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ClawMachine\\Sign_PrizeDrop_Neon.fbx",
+        "parts": 1,
+        "tris": 1096
+      },
+      {
+        "name": "Sign_ClawHeader",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ClawMachine\\Sign_ClawHeader.fbx",
+        "parts": 1,
+        "tris": 1024
+      },
+      {
+        "name": "Arcade_Cabinet_Simple",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ClawMachine\\Arcade_Cabinet_Simple.fbx",
+        "parts": 1,
+        "tris": 1856
+      },
+      {
+        "name": "Arcade_PrizeCounter",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ClawMachine\\Arcade_PrizeCounter.fbx",
+        "parts": 1,
+        "tris": 17840
+      },
+      {
+        "name": "Neon_Sign_Wall",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ClawMachine\\Neon_Sign_Wall.fbx",
+        "parts": 1,
+        "tris": 1028
+      }
+    ],
+    "Arcade_Backdrop_Kit": [
+      {
+        "name": "Arcade_Carpet_Floor",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Arcade_Carpet_Floor.fbx",
+        "parts": 1,
+        "tris": 44
+      },
+      {
+        "name": "Arcade_Wall_Panel",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Arcade_Wall_Panel.fbx",
+        "parts": 1,
+        "tris": 396
+      },
+      {
+        "name": "Arcade_Pillar_Blue",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Arcade_Pillar_Blue.fbx",
+        "parts": 1,
+        "tris": 732
+      },
+      {
+        "name": "Arcade_Truss_BlueYellow",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Arcade_Truss_BlueYellow.fbx",
+        "parts": 1,
+        "tris": 924
+      },
+      {
+        "name": "String_Lights",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\String_Lights.fbx",
+        "parts": 1,
+        "tris": 2656
+      },
+      {
+        "name": "Arcade_Entrance_Doors",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Arcade_Entrance_Doors.fbx",
+        "parts": 1,
+        "tris": 724
+      },
+      {
+        "name": "Arcade_PrizeCounter_Complete",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Arcade_PrizeCounter_Complete.fbx",
+        "parts": 1,
+        "tris": 17044
+      },
+      {
+        "name": "Arcade_Cabinet_Upright",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Arcade_Cabinet_Upright.fbx",
+        "parts": 1,
+        "tris": 1336
+      },
+      {
+        "name": "Arcade_Pinball",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Arcade_Pinball.fbx",
+        "parts": 1,
+        "tris": 756
+      },
+      {
+        "name": "Arcade_DanceMachine",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Arcade_DanceMachine.fbx",
+        "parts": 1,
+        "tris": 1916
+      },
+      {
+        "name": "Arcade_MotoRacer",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Arcade_MotoRacer.fbx",
+        "parts": 1,
+        "tris": 1244
+      },
+      {
+        "name": "Arcade_MiniClaw",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Arcade_MiniClaw.fbx",
+        "parts": 1,
+        "tris": 1696
+      },
+      {
+        "name": "Arcade_SkeeBall_Lane",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Arcade_SkeeBall_Lane.fbx",
+        "parts": 1,
+        "tris": 1332
+      },
+      {
+        "name": "Arcade_PrizeWheel",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Arcade_PrizeWheel.fbx",
+        "parts": 1,
+        "tris": 1956
+      },
+      {
+        "name": "Arcade_TicketKiosk",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Arcade_TicketKiosk.fbx",
+        "parts": 1,
+        "tris": 284
+      },
+      {
+        "name": "Arcade_AirHockey",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Arcade_AirHockey.fbx",
+        "parts": 1,
+        "tris": 852
+      },
+      {
+        "name": "Neon_Sign_Rect",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Neon_Sign_Rect.fbx",
+        "parts": 1,
+        "tris": 584
+      },
+      {
+        "name": "Neon_Sign_Welcome",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Neon_Sign_Welcome.fbx",
+        "parts": 1,
+        "tris": 628
+      },
+      {
+        "name": "Neon_Sign_Ticket",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Neon_Sign_Ticket.fbx",
+        "parts": 1,
+        "tris": 392
+      },
+      {
+        "name": "Neon_Sign_WinStar",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\ArcadeHall\\Neon_Sign_WinStar.fbx",
+        "parts": 1,
+        "tris": 664
+      }
+    ],
+    "MenuWorkshop": [
+      {
+        "name": "Hero_Platform_Deck",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\MenuWorkshop\\Hero_Platform_Deck.fbx",
+        "parts": 1,
+        "tris": 2852
+      },
+      {
+        "name": "Crate_Pedestal_Hazard",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\MenuWorkshop\\Crate_Pedestal_Hazard.fbx",
+        "parts": 1,
+        "tris": 4140
+      },
+      {
+        "name": "Workbench_Pallet_Table",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\MenuWorkshop\\Workbench_Pallet_Table.fbx",
+        "parts": 1,
+        "tris": 1456
+      },
+      {
+        "name": "Toy_Chute_Machine_Yellow",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\MenuWorkshop\\Toy_Chute_Machine_Yellow.fbx",
+        "parts": 1,
+        "tris": 3752
+      },
+      {
+        "name": "Bunting_Flags_String",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\MenuWorkshop\\Bunting_Flags_String.fbx",
+        "parts": 1,
+        "tris": 1560
+      },
+      {
+        "name": "Lamp_Industrial_Warm",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\MenuWorkshop\\Lamp_Industrial_Warm.fbx",
+        "parts": 1,
+        "tris": 2728
+      },
+      {
+        "name": "Prop_Wrench_Cartoon",
+        "filepath": "C:\\Users\\YangSafe\\Desktop\\PlushWorld\\Assets\\Models\\PlushWorldKit\\MenuWorkshop\\Prop_Wrench_Cartoon.fbx",
+        "parts": 1,
+        "tris": 1364
+      }
+    ]
+  },
+  "total_assets": 82,
+  "total_tris": 284648
+}

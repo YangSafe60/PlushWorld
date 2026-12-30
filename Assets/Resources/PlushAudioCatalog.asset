@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc68103a1e5671741baa9ad919f54f9c, type: 3}
+  m_Name: PlushAudioCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Audio.PlushAudioCatalog
+  footsteps:
+  - {fileID: 8300000, guid: 4eb8b18c8829a2d41b898b822156e437, type: 3}
+  - {fileID: 8300000, guid: 0bb95d1a2b398f44abdae068f17ea878, type: 3}
+  - {fileID: 8300000, guid: e274ceefc26e94c45a8bb61e1b16e5e7, type: 3}
+  jump: {fileID: 8300000, guid: db9d50eb1b37cf546b3d50c05af73eb0, type: 3}
+  land: {fileID: 8300000, guid: e8d27d9e3921d42478e76aff32ad2ce4, type: 3}
+  roll: {fileID: 8300000, guid: 9104276bd54b98942a42ea7c6e208899, type: 3}
+  punchSwing: {fileID: 8300000, guid: f2a0f2c63fb88ad4dba10c489408f386, type: 3}
+  punchHit: {fileID: 8300000, guid: fa9b2e571817e974f8e57f2a0fcf885a, type: 3}
+  grab: {fileID: 8300000, guid: 3526982e77d65a2438b3319283ffd3d3, type: 3}
+  throwSfx: {fileID: 8300000, guid: 6e1e76991b4ab8947a5750aee6d073a1, type: 3}
+  koEliminated: {fileID: 8300000, guid: fedfc9b615d73514fa3f7e7da044e6a4, type: 3}
+  bikeEngineLoop: {fileID: 8300000, guid: 09bb794d7354b51458481602ae6739d4, type: 3}
+  kartEngineLoop: {fileID: 8300000, guid: 3d7654ba767ef744197d30b81f2860b3, type: 3}
+  bikeBoost: {fileID: 8300000, guid: d505cc12a5c4719428b3f20339ffed39, type: 3}
+  bikeBump: {fileID: 8300000, guid: cdd2133e090e3d4478f74246129b99f0, type: 3}
+  bikeMount: {fileID: 8300000, guid: 50d331451a276664c8ed8e86df8828df, type: 3}
+  bikeDriftLoop: {fileID: 8300000, guid: a8edcd6c2be68824391bc75f8bf629af, type: 3}
+  bikeDriftTier: {fileID: 8300000, guid: 72601b2e3765dea44a0cda8657f5f89c, type: 3}
+  clawMoveLoop: {fileID: 8300000, guid: ac598354e097e094ea7e65e4477b9ba5, type: 3}
+  clawTelegraph: {fileID: 8300000, guid: 53bd7e64d62b2a040a4877d352ca970e, type: 3}
+  clawDropGrab: {fileID: 8300000, guid: 55dbf5900880247449d5b6aeaabb9dba, type: 3}
+  raceCountdownBeep: {fileID: 8300000, guid: 0e49520324028004cb08b87ec83d3312, type: 3}
+  raceGo: {fileID: 8300000, guid: 76b817320e605c54b898546c80329421, type: 3}
+  raceBoostPad: {fileID: 8300000, guid: 407f9e80d2f050e40924554702e05394, type: 3}
+  raceLap: {fileID: 8300000, guid: 46d2dd3bea034bd4fb9383dbf775dfbe, type: 3}
+  raceFinish: {fileID: 8300000, guid: a0a91fca8ecb77c4eb1505a71df858b4, type: 3}
+  dogSniff: {fileID: 8300000, guid: 92cd04ebd29c7fc42bf4122bed469261, type: 3}
+  dogBarkShort: {fileID: 8300000, guid: a00ec6a7da05ac840955ce03fe1c18df, type: 3}
+  dogGrowlBarkWind: {fileID: 8300000, guid: b79d7b4ea785a3349b16c6bd44654bc2, type: 3}
+  dogPawSlam: {fileID: 8300000, guid: 7d857d1c33ad5d1419caba45536a6abc, type: 3}
+  dogChomp: {fileID: 8300000, guid: dc6a9f1510836cc40ab6c59233293c84, type: 3}
+  plushSqueak: {fileID: 8300000, guid: 6d697ae9e25af4f43a15662d6ca105e2, type: 3}
+  mudSplash: {fileID: 8300000, guid: 122253e202ffee5478a1073c43a7224c, type: 3}
+  waterSplash: {fileID: 8300000, guid: 56e04f8d294402f4cb5e549245cb6447, type: 3}
+  uiHover: {fileID: 8300000, guid: ed54fe9fabf4f534faef718a5eb23b4d, type: 3}
+  uiClick: {fileID: 8300000, guid: 4f4df5ba9e83c8a4c8a15fa2771d0d20, type: 3}
+  uiBack: {fileID: 8300000, guid: 26dd13982aa8479489f7632a1f792916, type: 3}
+  uiEquip: {fileID: 8300000, guid: f4210b336186f4a4da922d6e0591d94a, type: 3}
+  bannerFont: {fileID: 11400000, guid: 5ae6b4b5d21d1ce439585ad730b44ad4, type: 2}

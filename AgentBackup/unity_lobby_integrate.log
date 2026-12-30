@@ -1,0 +1,24 @@
+VBCSCompilerServerWatchdog: watching VBCSCompiler (PID 9072)
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.3/staging' branch; Version is '6000.3.31f1 (52445af23368) revision 5391450'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-YangSafe" at "2026-12-23T19:03:34.2852392Z"
+OS: 'Windows 11  (10.0.26300) Professional' Language: 'pt' Physical Memory: 32555 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-23T19:03:34Z
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.3.31f1\Editor\Unity.exe
+-batchmode
+-nographics
+-quit
+-projectPath
+c:\Users\YangSafe\Desktop\PlushWorld
+-executeMethod
+PlushWorld.EditorTools.PlushWorldLobbyFbxIntegrator.IntegrateLobbyBatch
+-logFile
+c:\Users\YangSafe\Desktop\PlushWorld\AgentBackup\unity_lobby_integrate.log
+Successfully changed project path to: c:\Users\YangSafe\Desktop\PlushWorld
+C:/Users/YangSafe/Desktop/PlushWorld
+Exiting without the bug reporter. Application will terminate with return code 1
