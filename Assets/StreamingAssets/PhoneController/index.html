@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>PlushWorld — Comando v2.0</title>
+<style>
+  :root {
+    --card: #f6ead6;
+    --card-border: #c59b6d;
+    --ink: #2a1b12;
+    --accent: #f4c430;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: none;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: radial-gradient(circle at top, #4a3323, #241811 75%);
+    color: var(--ink);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  /* ==================== SCREEN 1: ONBOARDING ==================== */
+  #setupScreen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow-y: auto;
+    touch-action: pan-y;
+  }
+  .setup-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card);
+    border: 4px solid var(--card-border);
+    border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45), inset 0 0 0 3px rgba(255,255,255,0.45);
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+  }
+  .ver-tag {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 11px;
+    font-weight: 900;
+    color: #8a6443;
+    opacity: 0.85;
+  }
+  .logo-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #fff;
+    text-shadow: 0 3px 0 #2a1b12, -2px 0 #2a1b12, 2px 0 #2a1b12, 0 -2px #2a1b12;
+    margin: 0;
+  }
+  .logo-sub {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #7c5838;
+    margin-top: -10px;
+    text-transform: uppercase;
+  }
+  .section-label {
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #6b4a2f;
+    margin-bottom: 6px;
+  }
+  #nameInput {
+    width: 100%;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 3px solid #c59b6d;
+    background: #fffdf8;
+    color: var(--ink);
+    outline: none;
+    touch-action: auto;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  #nameInput:focus { border-color: #2f7ec4; }
+
+  .plush-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .plush-btn {
+    background: #fffaf0;
+    border: 3px solid #d5b48c;
+    border-radius: 16px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .plush-btn .dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    border: 2px solid rgba(42,27,18,0.28);
+  }
+  .plush-btn span { font-size: 11px; font-weight: 900; color: var(--ink); }
+  .plush-btn.selected {
+    border-color: var(--ink);
+    background: #fff3c4;
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 4px 0 rgba(42,27,18,0.35);
+  }
+
+  .vehicle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .veh-btn {
+    background: #fffaf0;
+    border: 3px solid #d5b48c;
+    border-radius: 16px;
+    padding: 12px 8px;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .veh-btn.selected {
+    border-color: var(--ink);
+    background: #d8f1ff;
+    box-shadow: 0 4px 0 rgba(42,27,18,0.35);
+  }
+
+  #joinBtn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 18px;
+    border: 3px solid #1f5c28;
+    background: linear-gradient(180deg, #67d475, #3ea84b);
+    color: #fff;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    text-shadow: 0 2px 0 rgba(0,0,0,0.3);
+    box-shadow: 0 5px 0 #1f5c28;
+    cursor: pointer;
+  }
+  #joinBtn:active { transform: translateY(3px); box-shadow: 0 2px 0 #1f5c28; }
+  #joinBtn:disabled { opacity: 0.6; }
+  #statusMsg { text-align: center; font-size: 13px; font-weight: 800; color: #b43c2a; min-height: 18px; }
+
+  /* ==================== SCREEN 2: GAMEPAD v2.0 ==================== */
+  #padScreen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    flex-direction: column;
+    padding: env(safe-area-inset-top, 6px) env(safe-area-inset-right, 12px) env(safe-area-inset-bottom, 8px) env(safe-area-inset-left, 12px);
+  }
+  .top-bar {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    background: rgba(0,0,0,0.36);
+    border-radius: 14px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    z-index: 5;
+  }
+  .badge { display: flex; align-items: center; gap: 8px; }
+  .badge-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; }
+  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .mini-pill {
+    border: 2px solid rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .mini-pill.warn { background: #d94b3d; border-color: #ff9c92; }
+
+  .pad-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 8px 6px;
+  }
+
+  /* Left: Unified 360 Analog Joystick (Foot + Vehicle!) */
+  .left-zone {
+    flex: 0 0 40%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  #joyBase {
+    width: min(215px, 52vh, 34vw);
+    height: min(215px, 52vh, 34vw);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,245,230,0.16), rgba(0,0,0,0.42));
+    border: 4px solid rgba(246,234,214,0.6);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 6px 16px rgba(0,0,0,0.48);
+  }
+  #joyKnob {
+    width: 44%;
+    height: 44%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--accent));
+    border: 4px solid #2a1b12;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+    position: absolute;
+    transform: translate(0px, 0px);
+    pointer-events: none;
+  }
+  #joyHint {
+    font-size: 11px;
+    font-weight: 800;
+    color: rgba(255,245,230,0.72);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* Right: Action Buttons */
+  .right-zone {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* Foot Mode: 3x2 grid (SALTAR, SOCO, PONTAPÉ, CABEÇADA, AGARRAR, CAMBALHOTA) */
+  .btn-grid-foot {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 440px;
+    height: min(245px, 72vh);
+  }
+  /* Vehicle Mode: ONLY Giant DRIFT + secondary RESPAWN */
+  .btn-grid-veh {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 340px;
+    height: min(245px, 72vh);
+  }
+  .btn-drift-giant {
+    width: 100%;
+    flex: 1;
+    font-size: 26px !important;
+    border-radius: 26px !important;
+  }
+  .btn-respawn-sub {
+    width: 72%;
+    height: 52px;
+    font-size: 14px !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+  }
+
+  .act-btn {
+    border-radius: 20px;
+    border: 3px solid #2a1b12;
+    color: #fff;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    text-align: center;
+    text-shadow: 0 2px 0 rgba(0,0,0,0.35);
+    box-shadow: 0 6px 0 #2a1b12;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px;
+  }
+  .act-btn .ico { font-size: 22px; line-height: 1; }
+  .act-btn.pressed {
+    transform: translateY(4px) scale(0.96);
+    box-shadow: 0 2px 0 #2a1b12;
+    filter: brightness(1.14);
+  }
+  .c-green  { background: linear-gradient(180deg, #62d170, #369e44); }
+  .c-red    { background: linear-gradient(180deg, #f2685a, #c9382a); }
+  .c-blue   { background: linear-gradient(180deg, #4fa4eb, #246eb0); }
+  .c-orange { background: linear-gradient(180deg, #f7a245, #d46b1a); }
+  .c-purple { background: linear-gradient(180deg, #a77cf9, #6d40cc); }
+  .c-yellow { background: linear-gradient(180deg, #fad455, #d69d18); color: #2a1b12; text-shadow: none; }
+  .c-slate  { background: linear-gradient(180deg, #6c7a89, #49545f); }
+
+  #rotateHint {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(25,16,11,0.92);
+    z-index: 50;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    padding: 24px;
+    gap: 14px;
+  }
+  #rotateHint .big-ico { font-size: 56px; }
+  @media (orientation: portrait) {
+    #padScreen.active ~ #rotateHint.enabled { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== SCREEN 1: ONBOARDING ==================== -->
+<div id="setupScreen">
+  <div class="setup-card">
+    <div class="ver-tag">v2.0</div>
+    <h1 class="logo-title">PLUSH WORLD</h1>
+    <div class="logo-sub">Comando por Telemóvel</div>
+
+    <div>
+      <div class="section-label">1. Nome do Jogador</div>
+      <input id="nameInput" type="text" maxlength="14" placeholder="Escreve o teu nome..." autocomplete="off">
+    </div>
+
+    <div>
+      <div class="section-label">2. Escolhe o teu Peluche</div>
+      <div class="plush-grid" id="plushGrid"></div>
+    </div>
+
+    <div>
+      <div class="section-label">3. Veículo de Corrida</div>
+      <div class="vehicle-row">
+        <button type="button" class="veh-btn selected" data-veh="0">🏍️ MOTA</button>
+        <button type="button" class="veh-btn" data-veh="1">🏎️ KART</button>
+      </div>
+    </div>
+
+    <button type="button" id="joinBtn">ENTRAR NO LOBBY</button>
+    <div id="statusMsg"></div>
+  </div>
+</div>
+
+<!-- ==================== SCREEN 2: VIRTUAL GAMEPAD v2.0 ==================== -->
+<div id="padScreen">
+  <div class="top-bar">
+    <div class="badge">
+      <div class="badge-dot" id="badgeDot"></div>
+      <span id="badgeName">Peluche</span>
+      <span id="modeTag" style="opacity:0.78;font-size:11px;">• A PÉ</span>
+    </div>
+    <div class="top-actions">
+      <span style="opacity:0.55;font-size:11px;">v2.0</span>
+      <button type="button" class="mini-pill" id="reconnectBtn" style="display:none;">↻ RECONECTAR</button>
+    </div>
+  </div>
+
+  <div class="pad-body">
+    <div class="left-zone">
+      <div id="joyBase"><div id="joyKnob"></div></div>
+      <div id="joyHint">Mover / Correr</div>
+    </div>
+
+    <div class="right-zone">
+      <!-- FOOT MODE: 6 CLEAR MULTI-TOUCH BUTTONS -->
+      <div class="btn-grid-foot" id="footButtons">
+        <button type="button" class="act-btn c-green"  data-act="jump"><span class="ico">⬆️</span>SALTAR</button>
+        <button type="button" class="act-btn c-red"    data-act="punch"><span class="ico">👊</span>SOCO</button>
+        <button type="button" class="act-btn c-orange" data-act="kick"><span class="ico">🦶</span>PONTAPÉ</button>
+        <button type="button" class="act-btn c-yellow" data-act="headbutt"><span class="ico">💥</span>CABEÇADA</button>
+        <button type="button" class="act-btn c-blue"   data-hold="grab"><span class="ico">✊</span>AGARRAR</button>
+        <button type="button" class="act-btn c-purple" data-act="roll"><span class="ico">🌀</span>CAMBALHOTA</button>
+      </div>
+
+      <!-- VEHICLE MODE: JOYSTICK (ACCEL/BRAKE/STEER) + ONLY DRIFT & RESPAWN -->
+      <div class="btn-grid-veh" id="vehButtons">
+        <button type="button" class="act-btn c-orange btn-drift-giant" data-hold="drift"><span class="ico" style="font-size:34px;">💨</span>DRIFT</button>
+        <button type="button" class="act-btn c-slate btn-respawn-sub" data-act="respawn"><span class="ico" style="font-size:18px;">↺</span>RESPAWN</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="rotateHint" class="enabled">
+  <div class="big-ico">📱↻</div>
+  <div style="font-size:20px;font-weight:900;">Roda o telemóvel para horizontal!</div>
+  <div style="font-size:14px;opacity:0.8;">O comando foi desenhado para jogar com as duas mãos.</div>
+  <button type="button" class="mini-pill" id="dismissRotateBtn" style="margin-top:8px;padding:8px 18px;">Continuar assim</button>
+</div>
+
+<script>
+(() => {
+  const PLUSHIES = [
+    { idx: 0, name: 'Gira',   emoji: '🦒', color: '#F4C430' },
+    { idx: 1, name: 'Bento',  emoji: '🐻', color: '#C67C43' },
+    { idx: 2, name: 'Dino',   emoji: '🦖', color: '#59B85C' },
+    { idx: 3, name: 'Pipoca', emoji: '🐰', color: '#F49AC1' },
+    { idx: 4, name: 'Tico',   emoji: '🐘', color: '#7EA8CE' },
+  ];
+
+  const setupScreen = document.getElementById('setupScreen');
+  const padScreen = document.getElementById('padScreen');
+  const nameInput = document.getElementById('nameInput');
+  const plushGrid = document.getElementById('plushGrid');
+  const joinBtn = document.getElementById('joinBtn');
+  const statusMsg = document.getElementById('statusMsg');
+  const badgeDot = document.getElementById('badgeDot');
+  const badgeName = document.getElementById('badgeName');
+  const modeTag = document.getElementById('modeTag');
+  const reconnectBtn = document.getElementById('reconnectBtn');
+  const rotateHint = document.getElementById('rotateHint');
+  const dismissRotateBtn = document.getElementById('dismissRotateBtn');
+
+  const joyBase = document.getElementById('joyBase');
+  const joyKnob = document.getElementById('joyKnob');
+  const joyHint = document.getElementById('joyHint');
+  const footButtons = document.getElementById('footButtons');
+  const vehButtons = document.getElementById('vehButtons');
+
+  let selectedChar = parseInt(localStorage.getItem('pw_char') || '0', 10) || 0;
+  let selectedVeh = parseInt(localStorage.getItem('pw_veh') || '0', 10) || 0;
+  nameInput.value = localStorage.getItem('pw_name') || '';
+
+  let ws = null;
+  let joined = false;
+  let currentMode = 'foot';
+
+  const state = {
+    mx: 0, my: 0,
+    grab: false, drift: false, sprint: false
+  };
+
+  PLUSHIES.forEach(p => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'plush-btn' + (p.idx === selectedChar ? ' selected' : '');
+    btn.innerHTML = `<div class="dot" style="background:${p.color}">${p.emoji}</div><span>${p.name}</span>`;
+    btn.addEventListener('click', () => {
+      selectedChar = p.idx;
+      localStorage.setItem('pw_char', String(selectedChar));
+      plushGrid.querySelectorAll('.plush-btn').forEach((b, i) => b.classList.toggle('selected', i === selectedChar));
+    });
+    plushGrid.appendChild(btn);
+  });
+
+  document.querySelectorAll('.veh-btn').forEach(btn => {
+    const v = parseInt(btn.dataset.veh, 10);
+    btn.classList.toggle('selected', v === selectedVeh);
+    btn.addEventListener('click', () => {
+      selectedVeh = v;
+      localStorage.setItem('pw_veh', String(selectedVeh));
+      document.querySelectorAll('.veh-btn').forEach(b => b.classList.toggle('selected', parseInt(b.dataset.veh, 10) === selectedVeh));
+    });
+  });
+
+  dismissRotateBtn.addEventListener('click', () => {
+    rotateHint.classList.remove('enabled');
+    rotateHint.style.display = 'none';
+  });
+
+  function sendPacket(obj) {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify(obj));
+    }
+  }
+
+  function applyMode(mode, color) {
+    if (color) {
+      document.documentElement.style.setProperty('--accent', color);
+      badgeDot.style.background = color;
+    }
+    if (!mode) return;
+    currentMode = mode === 'vehicle' ? 'vehicle' : 'foot';
+    const isVeh = currentMode === 'vehicle';
+    footButtons.style.display = isVeh ? 'none' : 'grid';
+    vehButtons.style.display = isVeh ? 'flex' : 'none';
+    modeTag.textContent = isVeh ? '• CORRIDA' : '• A PÉ';
+    joyHint.textContent = isVeh ? 'Acelerar / Travar / Virar' : 'Mover / Correr';
+    state.mx = 0; state.my = 0; state.drift = false; state.grab = false; state.sprint = false;
+  }
+
+  function connectAndJoin() {
+    const playerName = (nameInput.value || '').trim() || 'Peluche';
+    localStorage.setItem('pw_name', playerName);
+    statusMsg.textContent = 'A ligar ao PlushWorld...';
+    joinBtn.disabled = true;
+
+    const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+    const url = `${proto}://${location.host}/ws`;
+    try {
+      if (ws) ws.close();
+      ws = new WebSocket(url);
+    } catch (e) {
+      statusMsg.textContent = 'Erro ao abrir ligação WebSocket.';
+      joinBtn.disabled = false;
+      return;
+    }
+
+    ws.onopen = () => {
+      reconnectBtn.style.display = 'none';
+      sendPacket({
+        type: 'join',
+        name: playerName,
+        characterIndex: selectedChar,
+        vehicleIndex: selectedVeh
+      });
+    };
+
+    ws.onmessage = (ev) => {
+      let msg;
+      try { msg = JSON.parse(ev.data); } catch { return; }
+      if (!msg || !msg.type) return;
+
+      if (msg.type === 'joined') {
+        joined = true;
+        joinBtn.disabled = false;
+        statusMsg.textContent = '';
+        badgeName.textContent = msg.name || playerName;
+        applyMode(msg.mode || 'foot', msg.color || PLUSHIES[selectedChar].color);
+        setupScreen.style.display = 'none';
+        padScreen.style.display = 'flex';
+        padScreen.classList.add('active');
+        if (navigator.vibrate) navigator.vibrate(35);
+      } else if (msg.type === 'state') {
+        if (msg.mode || msg.color) applyMode(msg.mode, msg.color);
+        if (msg.vibrate && navigator.vibrate) navigator.vibrate(msg.vibrate);
+      } else if (msg.type === 'error') {
+        statusMsg.textContent = msg.message || 'Não foi possível entrar.';
+        joinBtn.disabled = false;
+      }
+    };
+
+    ws.onclose = () => {
+      if (joined) {
+        reconnectBtn.style.display = 'inline-block';
+        reconnectBtn.classList.add('warn');
+      } else {
+        statusMsg.textContent = 'Ligação fechada. Tenta novamente.';
+        joinBtn.disabled = false;
+      }
+    };
+
+    ws.onerror = () => {
+      if (!joined) {
+        statusMsg.textContent = 'Servidor não respondeu. Verifica o Wi-Fi.';
+        joinBtn.disabled = false;
+      }
+    };
+  }
+
+  joinBtn.addEventListener('click', connectAndJoin);
+  reconnectBtn.addEventListener('click', () => {
+    reconnectBtn.classList.remove('warn');
+    connectAndJoin();
+  });
+
+  // ==================== UNIFIED 360 ANALOG JOYSTICK (FOOT & VEHICLE) ====================
+  let joyTouchId = null;
+  function updateJoy(clientX, clientY) {
+    const r = joyBase.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const maxR = r.width * 0.40;
+    let dx = clientX - cx;
+    let dy = clientY - cy;
+    const dist = Math.hypot(dx, dy);
+    if (dist > maxR) {
+      dx = (dx / dist) * maxR;
+      dy = (dy / dist) * maxR;
+    }
+    joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+    state.mx = Number((dx / maxR).toFixed(3));
+    state.my = Number((-dy / maxR).toFixed(3)); // Up = +1 (Forward / Accelerate), Down = -1 (Back / Brake-Reverse)
+    state.sprint = (dist / maxR) > 0.85;
+  }
+  function resetJoy() {
+    joyTouchId = null;
+    joyKnob.style.transform = 'translate(0px, 0px)';
+    state.mx = 0; state.my = 0; state.sprint = false;
+  }
+
+  joyBase.addEventListener('pointerdown', e => {
+    joyTouchId = e.pointerId;
+    joyBase.setPointerCapture(e.pointerId);
+    updateJoy(e.clientX, e.clientY);
+  });
+  joyBase.addEventListener('pointermove', e => {
+    if (e.pointerId === joyTouchId) updateJoy(e.clientX, e.clientY);
+  });
+  joyBase.addEventListener('pointerup', e => { if (e.pointerId === joyTouchId) resetJoy(); });
+  joyBase.addEventListener('pointercancel', e => { if (e.pointerId === joyTouchId) resetJoy(); });
+
+  // ==================== MULTI-TOUCH ACTION & HOLD BUTTONS ====================
+  document.querySelectorAll('.act-btn').forEach(btn => {
+    const act = btn.dataset.act;
+    const hold = btn.dataset.hold;
+
+    btn.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      btn.setPointerCapture(e.pointerId);
+      btn.classList.add('pressed');
+      if (navigator.vibrate) navigator.vibrate(15);
+
+      if (act) {
+        sendPacket({ type: 'action', action: act });
+      } else if (hold) {
+        if (hold === 'grab') state.grab = true;
+        if (hold === 'drift') state.drift = true;
+      }
+    });
+
+    const release = () => {
+      btn.classList.remove('pressed');
+      if (hold) {
+        if (hold === 'grab') state.grab = false;
+        if (hold === 'drift') state.drift = false;
+      }
+    };
+    btn.addEventListener('pointerup', release);
+    btn.addEventListener('pointercancel', release);
+  });
+
+  // Stream continuous input at 40Hz
+  setInterval(() => {
+    if (!joined || !ws || ws.readyState !== WebSocket.OPEN) return;
+    sendPacket({
+      type: 'input',
+      mx: state.mx,
+      my: state.my,
+      grab: state.grab,
+      drift: state.drift,
+      sprint: state.sprint
+    });
+  }, 25);
+})();
+</script>
+</body>
+</html>

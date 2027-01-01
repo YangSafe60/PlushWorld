@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using PlushWorld.Audio;
 using PlushWorld.Core;
 using PlushWorld.Health;
+using PlushWorld.Input;
 using PlushWorld.Ragdoll;
 
 namespace PlushWorld.Combat
@@ -63,58 +65,136 @@ namespace PlushWorld.Combat
         private void OnCollisionEnter(Collision collision)
         {
             if (!_isActive || _activeAttack == null) return;
-            if (_ownerRagdoll != null && _ownerRagdoll.ContainsOwnCollider(collision.collider)) return;
+            if (collision == null || collision.collider == null) return;
+            if (IsOwnCollider(collision.collider)) return;
 
             float impactSpeed = collision.relativeVelocity.magnitude;
-            if (impactSpeed < _activeAttack.minImpactSpeed) return;
+            if (impactSpeed < Mathf.Min(_activeAttack.minImpactSpeed, 1.2f)) return;
 
-            GameObject targetRoot = ResolveTargetRoot(collision);
-            int targetId = targetRoot.GetInstanceID();
-            if (!_hitTargetIds.Add(targetId)) return;
+            ContactPoint contact = collision.contactCount > 0 ? collision.GetContact(0) : default;
+            Vector3 hitPoint = collision.contactCount > 0 ? contact.point : collision.collider.ClosestPoint(transform.position);
+            Vector3 hitNormal = collision.contactCount > 0 ? contact.normal : -_strikeDirection;
 
-            ContactPoint contact = collision.GetContact(0);
-            Rigidbody hitRb = collision.rigidbody;
-            if (hitRb != null && !hitRb.isKinematic)
+            TryDeliverStrikeHit(collision.collider, collision.rigidbody, hitPoint, hitNormal, impactSpeed);
+        }
+
+        /// <summary>
+        /// Allows CombatSystem to perform an active-window OverlapSphere melee sweep so fast
+        /// punches/kicks/headbutts NEVER miss between physics sub-steps.
+        /// </summary>
+        public bool TryDeliverStrikeHit(Collider hitCollider, Rigidbody hitRb, Vector3 hitPoint, Vector3 hitNormal, float impactSpeed)
+        {
+            if (!_isActive || _activeAttack == null || hitCollider == null) return false;
+            if (IsOwnCollider(hitCollider)) return false;
+
+            GameObject attackerRoot = _ownerRagdoll != null ? _ownerRagdoll.gameObject : transform.root.gameObject;
+            GameObject targetRoot = ResolveTargetRoot(hitCollider, hitRb);
+            if (targetRoot == null || targetRoot == attackerRoot || targetRoot.transform.root == attackerRoot.transform.root)
             {
-                Vector3 impulse = _strikeDirection * _activeAttack.knockbackImpulse + Vector3.up * _activeAttack.upwardKnockback;
-                hitRb.AddForceAtPosition(impulse, contact.point, ForceMode.Impulse);
+                return false;
+            }
+
+            int targetId = targetRoot.GetInstanceID();
+            if (!_hitTargetIds.Add(targetId)) return false;
+
+            ActiveRagdollController targetRagdoll = targetRoot.GetComponent<ActiveRagdollController>();
+            Vector3 flatDir = _strikeDirection;
+            flatDir.y = 0f;
+            if (flatDir.sqrMagnitude < 1e-4f) flatDir = (targetRoot.transform.position - attackerRoot.transform.position);
+            flatDir.y = 0f;
+            flatDir = flatDir.sqrMagnitude > 1e-4f ? flatDir.normalized : Vector3.forward;
+
+            // 1. Crisp VelocityChange knockback on the target's main torso/hips (or hit Rigidbody for props)
+            if (targetRagdoll != null && targetRagdoll.HipsRb != null && !targetRagdoll.HipsRb.isKinematic)
+            {
+                float kbForward = Mathf.Clamp(_activeAttack.knockbackImpulse * 0.42f, 4.5f, 10.5f);
+                float kbUp = Mathf.Clamp(_activeAttack.upwardKnockback * 0.35f, 1.8f, 4.2f);
+                targetRagdoll.HipsRb.AddForce(flatDir * kbForward + Vector3.up * kbUp, ForceMode.VelocityChange);
+
+                // Apply brief stagger/ragdoll state even in Lobby where HP damage may be disabled!
+                if (targetRagdoll.CurrentState == RagdollState.Active)
+                {
+                    targetRagdoll.SetState(RagdollState.Staggered);
+                    targetRagdoll.StartCoroutine(RecoverFromBriefStagger(targetRagdoll, 0.55f));
+                }
+            }
+            else if (hitRb != null && !hitRb.isKinematic)
+            {
+                Vector3 impulse = flatDir * _activeAttack.knockbackImpulse + Vector3.up * _activeAttack.upwardKnockback;
+                hitRb.AddForceAtPosition(impulse, hitPoint, ForceMode.Impulse);
             }
 
             AttackHitInfo hitInfo = new AttackHitInfo
             {
                 attackInstanceId = _activeAttackInstanceId,
-                attackerRoot = _ownerRagdoll != null ? _ownerRagdoll.gameObject : transform.root.gameObject,
+                attackerRoot = attackerRoot,
                 targetRoot = targetRoot,
-                hitCollider = collision.collider,
+                hitCollider = hitCollider,
                 hitRigidbody = hitRb,
                 attackData = _activeAttack,
-                hitPoint = contact.point,
-                hitNormal = contact.normal,
-                impactSpeed = impactSpeed
+                hitPoint = hitPoint,
+                hitNormal = hitNormal,
+                impactSpeed = Mathf.Max(impactSpeed, _activeAttack.minImpactSpeed)
             };
 
-            HealthSystem targetHealth = targetRoot.GetComponent<HealthSystem>();
-            if (targetHealth == null)
-            {
-                targetHealth = targetRoot.GetComponentInParent<HealthSystem>();
-            }
+            // 2. Apply HealthSystem damage/knockout when active in combat arenas
+            HealthSystem targetHealth = targetRoot.GetComponent<HealthSystem>() ?? targetRoot.GetComponentInParent<HealthSystem>();
             if (targetHealth != null)
             {
                 targetHealth.TryApplyDamage(hitInfo);
             }
 
-            _onHitCallback?.Invoke(hitInfo);
-        }
-
-        private static GameObject ResolveTargetRoot(Collision collision)
-        {
-            if (collision.rigidbody != null)
+            // 3. Impact SFX + WebSocket haptic vibration for both victim & attacker phones!
+            AudioManager.Instance?.PlayPunchHit(hitPoint);
+            if (targetRagdoll != null)
             {
-                ActiveRagdollController targetRagdoll = collision.rigidbody.GetComponentInParent<ActiveRagdollController>();
-                return targetRagdoll != null ? targetRagdoll.gameObject : collision.rigidbody.gameObject;
+                AudioManager.Instance?.PlayPlushSqueak(hitPoint);
+                if (targetRagdoll.TryGetComponent(out PhonePlayerInputProvider victimPhone))
+                {
+                    victimPhone.SendVibrate(70);
+                }
+            }
+            if (attackerRoot != null && attackerRoot.TryGetComponent(out PhonePlayerInputProvider attackerPhone))
+            {
+                attackerPhone.SendVibrate(35);
             }
 
-            return collision.collider.gameObject;
+            _onHitCallback?.Invoke(hitInfo);
+            return true;
+        }
+
+        private bool IsOwnCollider(Collider col)
+        {
+            if (col == null) return true;
+            if (_ownerRagdoll != null && _ownerRagdoll.ContainsOwnCollider(col)) return true;
+            Transform ownRoot = _ownerRagdoll != null ? _ownerRagdoll.transform.root : transform.root;
+            return col.transform.root == ownRoot;
+        }
+
+        private static System.Collections.IEnumerator RecoverFromBriefStagger(ActiveRagdollController target, float delay)
+        {
+            yield return new WaitForSeconds(delay);
+            if (target != null && target.CurrentState == RagdollState.Staggered)
+            {
+                target.SetState(RagdollState.Active);
+            }
+        }
+
+        private static GameObject ResolveTargetRoot(Collider col, Rigidbody rb)
+        {
+            if (rb != null)
+            {
+                ActiveRagdollController targetRagdoll = rb.GetComponentInParent<ActiveRagdollController>();
+                if (targetRagdoll != null) return targetRagdoll.gameObject;
+                return rb.gameObject;
+            }
+            if (col != null)
+            {
+                ActiveRagdollController targetRagdoll = col.GetComponentInParent<ActiveRagdollController>();
+                if (targetRagdoll != null) return targetRagdoll.gameObject;
+                return col.gameObject;
+            }
+            return null;
         }
     }
 }

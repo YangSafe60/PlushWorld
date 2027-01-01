@@ -4,6 +4,7 @@ using UnityEngine;
 using PlushWorld.Audio;
 using PlushWorld.Combat;
 using PlushWorld.Health;
+using PlushWorld.Input;
 using PlushWorld.Maps;
 using PlushWorld.Ragdoll;
 
@@ -166,6 +167,16 @@ namespace PlushWorld.Lobby
 
             AudioManager.Instance?.PlayPunchHit(hitPoint);
             AudioManager.Instance?.PlayPlushSqueak(hitPoint);
+
+            // Haptic feedback for hit & thrower phones
+            if (targetRagdoll.TryGetComponent(out PhonePlayerInputProvider victimPhone))
+            {
+                victimPhone.SendVibrate(65);
+            }
+            if (_throwerRoot != null && _throwerRoot.TryGetComponent(out PhonePlayerInputProvider throwerPhone))
+            {
+                throwerPhone.SendVibrate(30);
+            }
         }
 
         private static bool IsDogHeadCollider(Collider col)

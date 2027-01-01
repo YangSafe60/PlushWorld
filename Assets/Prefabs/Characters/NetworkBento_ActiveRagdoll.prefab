@@ -2026,9 +2026,13 @@ MonoBehaviour:
   pawHoldSpring: 36
   pawHoldDamper: 5.5
   pawMaxAssistForce: 26
-  baseThrowForwardSpeed: 11.5
-  baseThrowUpwardSpeed: 4.2
-  collisionRestoreDelay: 0.15
+  lightMassThreshold: 6
+  lightMinThrowSpeed: 14
+  lightMaxThrowSpeed: 20
+  heavyMinShoveSpeed: 3
+  heavyMaxShoveSpeed: 5
+  lightThrowUpArc: 0.3
+  collisionRestoreDelay: 0.25
   grabCooldown: 0.22
 --- !u!114 &2548424810046767174
 MonoBehaviour:
@@ -2059,7 +2063,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3528309523
+  GlobalObjectIdHash: 2401753028
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0

@@ -125,8 +125,9 @@ namespace PlushWorld.Networking
             int currentCount = _networkManager != null ? _networkManager.ConnectedClientsList.Count : 0;
             bool allow = currentCount < MaxPlayers;
 
+            bool isHostPcInPhoneParty = GameSessionConfig.IsPhonePartyMode && request.ClientNetworkId == NetworkManager.ServerClientId;
             response.Approved = allow;
-            response.CreatePlayerObject = allow;
+            response.CreatePlayerObject = allow && !isHostPcInPhoneParty;
             response.Pending = false;
             if (!allow)
             {

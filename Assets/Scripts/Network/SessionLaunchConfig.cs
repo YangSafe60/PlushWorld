@@ -18,6 +18,14 @@ namespace PlushWorld.Networking
     }
 
     /// <summary>
+    /// Global persistent session flags (including Phone Party Mode where the PC acts purely as TV screen).
+    /// </summary>
+    public static class GameSessionConfig
+    {
+        public static bool IsPhonePartyMode { get; set; }
+    }
+
+    /// <summary>
     /// Static persistent launch intent shared between MainMenu and LobbyArena
     /// supporting Local (same PC), LAN (UDP Broadcast + direct IP), and Online P2P (UGS Relay + Lobby),
     /// with PlayerName persisted in PlayerPrefs ("PlayerName").
@@ -83,6 +91,7 @@ namespace PlushWorld.Networking
 
         public static void PrepareHost(ushort port = DefaultPort, string roomLabel = "")
         {
+            GameSessionConfig.IsPhonePartyMode = false;
             GetSavedPlayerName();
             ClearRelayAllocations();
             LaunchMode = SessionLaunchMode.Host;
@@ -94,8 +103,23 @@ namespace PlushWorld.Networking
             OnlineSessionController.PendingAutoHost = true;
         }
 
+        public static void PreparePhonePartyHost(ushort port = DefaultPort)
+        {
+            GetSavedPlayerName();
+            ClearRelayAllocations();
+            GameSessionConfig.IsPhonePartyMode = true;
+            LaunchMode = SessionLaunchMode.Host;
+            TransportMode = SessionTransportMode.Local;
+            TargetIp = DefaultIp;
+            TargetPort = port > 0 ? port : DefaultPort;
+            SelectedRoomLabel = "Modo Festa (Telemóveis)";
+            PendingAutoLaunch = true;
+            OnlineSessionController.PendingAutoHost = true;
+        }
+
         public static void PrepareLanHost(ushort port = DefaultPort, string roomLabel = "")
         {
+            GameSessionConfig.IsPhonePartyMode = false;
             GetSavedPlayerName();
             ClearRelayAllocations();
             LaunchMode = SessionLaunchMode.Host;
@@ -109,6 +133,7 @@ namespace PlushWorld.Networking
 
         public static void PrepareLanClient(string ipOrAddress, ushort port = DefaultPort, string roomLabel = "")
         {
+            GameSessionConfig.IsPhonePartyMode = false;
             GetSavedPlayerName();
             ClearRelayAllocations();
             LaunchMode = SessionLaunchMode.Client;

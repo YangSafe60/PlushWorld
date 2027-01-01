@@ -83,10 +83,25 @@ namespace PlushWorld.Editor.SetupModules
             // 5. Upgrade all track materials cleanly to URP/Lit (HDR Bloom emissives + Gira statue fur material!)
             UpgradeCircuitMaterialsToUrp(mapRoot);
 
-            // 6. Configure optimized colliders:
+            // 6. Configure optimized colliders + zero-friction PM_SlideWall on barriers & ramp sides!
             //    - Track_Gameplay meshes -> smooth non-convex MeshColliders (road, ramps, curbs, barriers, arch)
-            //    - Plush_Mountain_Cave_Hero -> solid MeshCollider (keeps bikes inside tunnel!)
+            //    - *_VisualRails & Track_VisualDecals -> STRICTLY ZERO Colliders (100% visual!)
+            //    - Plush_Mountain_Cave_Hero -> solid MeshCollider w/ PM_SlideWall
             //    - All other Track_Backdrop -> STRICTLY ZERO Colliders/Rigidbodies + no shadow casting for high FPS!
+            const string slideWallPath = "Assets/Physics/PM_SlideWall.asset";
+            PhysicsMaterial slideWallPhys = AssetDatabase.LoadAssetAtPath<PhysicsMaterial>(slideWallPath);
+            if (slideWallPhys == null)
+            {
+                slideWallPhys = new PhysicsMaterial("PM_SlideWall");
+                AssetDatabase.CreateAsset(slideWallPhys, slideWallPath);
+            }
+            slideWallPhys.dynamicFriction = 0f;
+            slideWallPhys.staticFriction = 0f;
+            slideWallPhys.bounciness = 0.05f;
+            slideWallPhys.frictionCombine = PhysicsMaterialCombine.Minimum;
+            slideWallPhys.bounceCombine = PhysicsMaterialCombine.Minimum;
+            EditorUtility.SetDirty(slideWallPhys);
+
             int gameplayColliderCount = 0;
             Transform gameplayRoot = FindDescendant(mapRoot.transform, "Track_Gameplay");
             if (gameplayRoot != null)
@@ -94,11 +109,17 @@ namespace PlushWorld.Editor.SetupModules
                 foreach (MeshFilter mf in gameplayRoot.GetComponentsInChildren<MeshFilter>(true))
                 {
                     if (mf.sharedMesh == null) continue;
+                    if (mf.gameObject.name.Contains("_VisualRails") || mf.gameObject.name.Contains("_VisualChevrons"))
+                        continue;
+
                     mf.gameObject.layer = envLayer;
                     MeshCollider mc = mf.gameObject.AddComponent<MeshCollider>();
                     mc.sharedMesh = mf.sharedMesh;
                     mc.convex = false;
-                    mc.sharedMaterial = trackPhys;
+                    bool useSlideWall = mf.gameObject.name.Contains("Barrier") ||
+                                        mf.gameObject.name.Contains("Curb") ||
+                                        mf.gameObject.name.Contains("Ramp");
+                    mc.sharedMaterial = useSlideWall ? slideWallPhys : trackPhys;
                     gameplayColliderCount++;
                 }
             }
@@ -133,7 +154,7 @@ namespace PlushWorld.Editor.SetupModules
                             MeshCollider caveMc = child.gameObject.AddComponent<MeshCollider>();
                             caveMc.sharedMesh = caveMf.sharedMesh;
                             caveMc.convex = false;
-                            caveMc.sharedMaterial = trackPhys;
+                            caveMc.sharedMaterial = slideWallPhys;
                             gameplayColliderCount++;
                         }
                         continue;

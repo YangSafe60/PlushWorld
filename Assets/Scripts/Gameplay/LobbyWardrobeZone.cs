@@ -91,6 +91,15 @@ namespace PlushWorld.Lobby
             tmpFont = fontAsset;
         }
 
+        private void Start()
+        {
+            if (GameSessionConfig.IsPhonePartyMode)
+            {
+                Collider col = GetComponent<Collider>();
+                if (col != null) col.enabled = false;
+            }
+        }
+
         private void Update()
         {
             if (!_isOpen) return;
@@ -105,6 +114,9 @@ namespace PlushWorld.Lobby
 
         private void OnTriggerEnter(Collider other)
         {
+            if (GameSessionConfig.IsPhonePartyMode) return;
+            if (other.GetComponentInParent<PhonePlayerInputProvider>() != null) return;
+
             NetworkPlushPlayer player = other.GetComponentInParent<NetworkPlushPlayer>();
             ActiveRagdollController ragdoll = other.GetComponentInParent<ActiveRagdollController>();
             if (player == null && ragdoll == null) return;
@@ -134,6 +146,7 @@ namespace PlushWorld.Lobby
         /// </summary>
         public void OpenWardrobeForPlayer(NetworkPlushPlayer netPlayer, ActiveRagdollController localRagdoll = null)
         {
+            if (GameSessionConfig.IsPhonePartyMode) return;
             _activeLocalPlayer = netPlayer;
             _activeLocalRagdoll = localRagdoll != null ? localRagdoll : (netPlayer != null ? netPlayer.GetComponent<ActiveRagdollController>() : null);
             OpenWardrobeMenu();
@@ -141,6 +154,7 @@ namespace PlushWorld.Lobby
 
         private void OpenWardrobeMenu()
         {
+            if (GameSessionConfig.IsPhonePartyMode) return;
             EnsureOverlayBuilt();
             if (_overlayCanvas == null) return;
 

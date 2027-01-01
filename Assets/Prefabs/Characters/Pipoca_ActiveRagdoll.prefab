@@ -2010,9 +2010,13 @@ MonoBehaviour:
   pawHoldSpring: 36
   pawHoldDamper: 5.5
   pawMaxAssistForce: 26
-  baseThrowForwardSpeed: 11.5
-  baseThrowUpwardSpeed: 4.2
-  collisionRestoreDelay: 0.15
+  lightMassThreshold: 6
+  lightMinThrowSpeed: 14
+  lightMaxThrowSpeed: 20
+  heavyMinShoveSpeed: 3
+  heavyMaxShoveSpeed: 5
+  lightThrowUpArc: 0.3
+  collisionRestoreDelay: 0.25
   grabCooldown: 0.22
 --- !u!114 &1533186004195187587
 MonoBehaviour:

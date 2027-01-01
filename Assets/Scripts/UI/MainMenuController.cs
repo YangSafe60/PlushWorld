@@ -134,6 +134,7 @@ namespace PlushWorld.UI
 
         private void Start()
         {
+            GameSessionConfig.IsPhonePartyMode = false;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 
@@ -272,8 +273,17 @@ namespace PlushWorld.UI
             if (characterRotator != null) characterRotator.RotateStep(45f);
         }
 
+        private GameObject _lanSubChoiceModal;
+
         public void LaunchLanLobby()
         {
+            ShowLanSubChoiceModal();
+        }
+
+        public void ConfirmLaunchLanComputers()
+        {
+            if (_lanSubChoiceModal != null) _lanSubChoiceModal.SetActive(false);
+            GameSessionConfig.IsPhonePartyMode = false;
             if (OnlineMultiplayerManager.Instance != null)
             {
                 OnlineMultiplayerManager.Instance.StartLanHostAndEnterLobby();
@@ -283,6 +293,149 @@ namespace PlushWorld.UI
                 SessionLaunchConfig.PrepareLanHost();
                 SceneManager.LoadScene(OnlineSessionController.LobbySceneName);
             }
+        }
+
+        public void ConfirmLaunchPhonePartyMode()
+        {
+            if (_lanSubChoiceModal != null) _lanSubChoiceModal.SetActive(false);
+            SessionLaunchConfig.PreparePhonePartyHost();
+            PlushWorld.Input.PhoneControllerServer.EnsureRunning();
+            SceneManager.LoadScene(OnlineSessionController.LobbySceneName);
+        }
+
+        private void ShowLanSubChoiceModal()
+        {
+            if (_lanSubChoiceModal != null)
+            {
+                _lanSubChoiceModal.SetActive(true);
+                return;
+            }
+
+            Canvas parentCanvas = GetComponentInParent<Canvas>() ?? FindFirstObjectByType<Canvas>();
+            if (parentCanvas == null)
+            {
+                ConfirmLaunchLanComputers();
+                return;
+            }
+
+            TMP_FontAsset font = selectedColorLabel != null ? selectedColorLabel.font : null;
+
+            // Dim backdrop
+            GameObject overlay = new GameObject("LanSubChoice_Modal", typeof(RectTransform), typeof(Image));
+            overlay.transform.SetParent(parentCanvas.transform, false);
+            RectTransform ort = overlay.GetComponent<RectTransform>();
+            ort.anchorMin = Vector2.zero;
+            ort.anchorMax = Vector2.one;
+            ort.offsetMin = Vector2.zero;
+            ort.offsetMax = Vector2.zero;
+            overlay.GetComponent<Image>().color = new Color(0.10f, 0.06f, 0.04f, 0.72f);
+
+            // Stitched cardboard card
+            GameObject card = new GameObject("Card", typeof(RectTransform), typeof(Image));
+            card.transform.SetParent(overlay.transform, false);
+            RectTransform crt = card.GetComponent<RectTransform>();
+            crt.anchorMin = new Vector2(0.5f, 0.5f);
+            crt.anchorMax = new Vector2(0.5f, 0.5f);
+            crt.sizeDelta = new Vector2(760f, 410f);
+            card.GetComponent<Image>().color = new Color(0.96f, 0.91f, 0.82f, 1f);
+            Outline col = card.AddComponent<Outline>();
+            col.effectColor = new Color(0.32f, 0.21f, 0.13f, 1f);
+            col.effectDistance = new Vector2(6f, -6f);
+
+            CreateModalLabel("Title", "REDE LOCAL — COMO QUEREM JOGAR?", card.transform, new Vector2(0f, 145f), new Vector2(700f, 54f), 30f, new Color(0.22f, 0.14f, 0.09f, 1f), font);
+
+            // Option 1: COMPUTADORES (LAN)
+            CreateModalCardButton(
+                "Btn_ComputersLan",
+                "COMPUTADORES (LAN)\n<size=18>Jogar entre PCs na mesma rede</size>",
+                card.transform,
+                new Vector2(-175f, 5f),
+                new Vector2(320f, 185f),
+                new Color(0.20f, 0.51f, 0.80f, 1f),
+                Color.white,
+                font,
+                ConfirmLaunchLanComputers);
+
+            // Option 2: TELEMÓVEIS (MODO FESTA)
+            CreateModalCardButton(
+                "Btn_PhonesParty",
+                "TELEMÓVEIS\n(MODO FESTA)\n<size=18>PC como TV • Amigos jogam no telemóvel</size>",
+                card.transform,
+                new Vector2(175f, 5f),
+                new Vector2(320f, 185f),
+                new Color(0.95f, 0.72f, 0.18f, 1f),
+                new Color(0.18f, 0.11f, 0.07f, 1f),
+                font,
+                ConfirmLaunchPhonePartyMode);
+
+            // Back button
+            CreateModalCardButton(
+                "Btn_Back",
+                "VOLTAR",
+                card.transform,
+                new Vector2(0f, -145f),
+                new Vector2(210f, 54f),
+                new Color(0.55f, 0.40f, 0.28f, 1f),
+                Color.white,
+                font,
+                () => overlay.SetActive(false));
+
+            _lanSubChoiceModal = overlay;
+        }
+
+        private static void CreateModalLabel(string name, string text, Transform parent, Vector2 pos, Vector2 size, float fontSize, Color color, TMP_FontAsset font)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
+            go.transform.SetParent(parent, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = size;
+            TextMeshProUGUI tmp = go.GetComponent<TextMeshProUGUI>();
+            if (font != null) tmp.font = font;
+            tmp.text = text;
+            tmp.fontSize = fontSize;
+            tmp.fontStyle = FontStyles.Bold;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.color = color;
+            tmp.raycastTarget = false;
+        }
+
+        private static void CreateModalCardButton(
+            string name,
+            string label,
+            Transform parent,
+            Vector2 pos,
+            Vector2 size,
+            Color bgColor,
+            Color textColor,
+            TMP_FontAsset font,
+            UnityEngine.Events.UnityAction onClick)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+            go.transform.SetParent(parent, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = size;
+
+            Image img = go.GetComponent<Image>();
+            img.color = bgColor;
+            Outline ol = go.AddComponent<Outline>();
+            ol.effectColor = new Color(0.18f, 0.11f, 0.07f, 1f);
+            ol.effectDistance = new Vector2(4f, -4f);
+
+            Button btn = go.GetComponent<Button>();
+            btn.targetGraphic = img;
+            btn.onClick.AddListener(() =>
+            {
+                AudioManager.Instance?.PlayUiClick();
+                onClick?.Invoke();
+            });
+
+            CreateModalLabel("Label", label, go.transform, Vector2.zero, size - new Vector2(24f, 16f), 25f, textColor, font);
         }
 
         public void LaunchOnlineMultiplayer()

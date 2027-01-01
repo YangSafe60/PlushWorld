@@ -89,11 +89,20 @@ namespace PlushWorld.Combat
         {
             get
             {
+                if (GetComponent<PhonePlayerInputProvider>() != null) return false;
                 if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening && _networkOwner != null)
                 {
                     return _networkOwner.IsOwner;
                 }
                 return _input != null && _input.PlayerIndex == 0;
+            }
+        }
+
+        public void TriggerRemoteThrow()
+        {
+            if (IsHoldingObject)
+            {
+                _throwPressed = true;
             }
         }
 

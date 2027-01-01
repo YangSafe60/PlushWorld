@@ -50,11 +50,39 @@ namespace PlushWorld.Ragdoll
         public Vector3 ForwardDirection => Quaternion.Euler(0f, _desiredFacingYaw, 0f) * Vector3.forward;
         public Vector3 RightDirection => Quaternion.Euler(0f, _desiredFacingYaw, 0f) * Vector3.right;
 
+        private static bool _playerLayerCollisionsEnsured;
+
         private void Awake()
         {
+            EnsurePlayerVsPlayerLayerCollisions();
             InitializeBones();
             IgnoreInternalCollisions();
             ApplyJointDrives();
+        }
+
+        /// <summary>
+        /// Guarantees that all Player layers (8..11: Player1..Player4, plus this object's layer)
+        /// physically collide with each other (including same-layer collisions for 5..8 players
+        /// and Phone Party guests), while IgnoreInternalCollisions() excludes only same-ragdoll limbs.
+        /// </summary>
+        private void EnsurePlayerVsPlayerLayerCollisions()
+        {
+            if (!_playerLayerCollisionsEnsured)
+            {
+                _playerLayerCollisionsEnsured = true;
+                for (int a = 8; a <= 11; a++)
+                {
+                    for (int b = a; b <= 11; b++)
+                    {
+                        Physics.IgnoreLayerCollision(a, b, false);
+                    }
+                }
+            }
+            int ownLayer = gameObject.layer;
+            if (ownLayer >= 8 && ownLayer <= 11)
+            {
+                Physics.IgnoreLayerCollision(ownLayer, ownLayer, false);
+            }
         }
 
         public void AssignSetupReferences(PlushStatsSO plushStats, Rigidbody hipsRigidbody, ConfigurableJoint uprightJoint, RagdollBone[] ragdollBones)
@@ -124,13 +152,16 @@ namespace PlushWorld.Ragdoll
 
         private void IgnoreInternalCollisions()
         {
-            for (int i = 0; i < _allColliders.Count; i++)
+            // Ignore collisions strictly between colliders belonging to THIS player instance (transform.root)
+            Collider[] ownCols = GetComponentsInChildren<Collider>(true);
+            for (int i = 0; i < ownCols.Length; i++)
             {
-                for (int j = i + 1; j < _allColliders.Count; j++)
+                if (ownCols[i] == null) continue;
+                for (int j = i + 1; j < ownCols.Length; j++)
                 {
-                    if (_allColliders[i] != null && _allColliders[j] != null)
+                    if (ownCols[j] != null)
                     {
-                        Physics.IgnoreCollision(_allColliders[i], _allColliders[j], true);
+                        Physics.IgnoreCollision(ownCols[i], ownCols[j], true);
                     }
                 }
             }

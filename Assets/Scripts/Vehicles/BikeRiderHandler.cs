@@ -142,6 +142,10 @@ namespace PlushWorld.Vehicles
 
         private void HandleMiniTurboReleased(int tier)
         {
+            if (_rider != null && _rider.TryGetComponent(out PhonePlayerInputProvider phone))
+            {
+                phone.SendVibrate(tier >= 3 ? 75 : (tier == 2 ? 55 : 35));
+            }
             if (_riderCamera != null)
             {
                 float shakeAmp = tier >= 3 ? 0.11f : (tier == 2 ? 0.08f : 0.05f);
@@ -242,6 +246,19 @@ namespace PlushWorld.Vehicles
                 return;
             }
 
+            // Check if any nearby Phone Controller guest pressed INTERAGIR
+            if (Time.time >= _nextToggleAllowedTime)
+            {
+                foreach (ActiveRagdollController cand in _nearbyCandidates)
+                {
+                    if (cand != null && cand.TryGetComponent(out PhonePlayerInputProvider phone) && phone.ConsumeInteractPressed())
+                    {
+                        Mount(cand);
+                        return;
+                    }
+                }
+            }
+
             ActiveRagdollController localCandidate = FindNearestLocalCandidate();
             bool canMount = localCandidate != null && !PlushInputHandler.BlockMouseGameplayInput;
             SetPromptVisible(false, null);
@@ -311,6 +328,7 @@ namespace PlushWorld.Vehicles
         private bool IsRiderLocalOwner()
         {
             if (_rider == null) return false;
+            if (_rider.GetComponent<PhonePlayerInputProvider>() != null) return false;
             if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsListening) return true;
             NetworkObject netObj = _rider.GetComponent<NetworkObject>();
             return netObj == null || netObj.IsOwner;
@@ -345,6 +363,27 @@ namespace PlushWorld.Vehicles
             if (_bike.ControlsLocked)
             {
                 _bike.SetDriveInput(0f, 0f, false);
+                return;
+            }
+
+            // Phone Controller guest driving input (direct from PhonePlayerInputProvider)
+            if (_rider != null && _rider.TryGetComponent(out PhonePlayerInputProvider phoneDriver))
+            {
+                if (_allowDismount && Time.time >= _nextToggleAllowedTime && phoneDriver.ConsumeInteractPressed())
+                {
+                    Dismount();
+                    return;
+                }
+                if (phoneDriver.ConsumeRespawnPressed() && PlushWorld.Racing.RaceManager.Instance != null)
+                {
+                    PlushWorld.Racing.RaceManager.Instance.RespawnRacerAtLastCheckpoint(_bike);
+                }
+                if (_bike.ControlsLocked)
+                {
+                    _bike.SetDriveInput(0f, 0f, false);
+                    return;
+                }
+                _bike.SetDriveInput(phoneDriver.VehicleThrottle, phoneDriver.VehicleSteer, phoneDriver.VehicleDriftHeld);
                 return;
             }
 
@@ -508,6 +547,14 @@ namespace PlushWorld.Vehicles
 
             _bike.SetDriverState(true);
             _nextToggleAllowedTime = Time.time + mountToggleCooldown;
+            if (_rider != null && _rider.TryGetComponent(out PhonePlayerInputProvider phoneMounted))
+            {
+                phoneMounted.SetControlMode("vehicle");
+            }
+            if (_rider != null && _rider.TryGetComponent(out PlushWorld.UI.PlayerNametag riderTag))
+            {
+                riderTag.SetVehicleOverride(transform);
+            }
             if (!_hidePromptInRaceMode)
             {
                 AudioManager.Instance?.PlayBikeMount(transform.position);
@@ -520,6 +567,14 @@ namespace PlushWorld.Vehicles
             if (!IsMounted) return;
 
             ActiveRagdollController departingRider = _rider;
+            if (departingRider != null && departingRider.TryGetComponent(out PhonePlayerInputProvider phoneDismount))
+            {
+                phoneDismount.SetControlMode("foot");
+            }
+            if (departingRider != null && departingRider.TryGetComponent(out PlushWorld.UI.PlayerNametag dismountTag))
+            {
+                dismountTag.SetVehicleOverride(null);
+            }
             List<(Collider, Collider)> ignoredSnapshot = new List<(Collider, Collider)>(_ignoredPairs);
             _ignoredPairs.Clear();
 

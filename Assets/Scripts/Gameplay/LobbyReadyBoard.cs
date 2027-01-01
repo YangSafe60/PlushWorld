@@ -2,6 +2,7 @@ using TMPro;
 using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
+using PlushWorld.Input;
 using PlushWorld.Networking;
 using PlushWorld.Ragdoll;
 
@@ -135,25 +136,35 @@ namespace PlushWorld.Lobby
 
         private void EvaluateServer()
         {
-            NetworkPlushPlayer[] players = FindObjectsByType<NetworkPlushPlayer>(FindObjectsSortMode.None);
             int total = 0;
+            int maxCap = GameSessionConfig.IsPhonePartyMode ? PhoneControllerServer.MaxPhonePartyPlayers : 8;
 
-            for (int p = 0; p < players.Length; p++)
+            if (GameSessionConfig.IsPhonePartyMode)
             {
-                NetworkPlushPlayer player = players[p];
-                if (player == null || !player.IsSpawned) continue;
-                total++;
+                total = PhoneControllerServer.JoinedPlayerCount;
+            }
+            else
+            {
+                NetworkPlushPlayer[] players = FindObjectsByType<NetworkPlushPlayer>(FindObjectsSortMode.None);
+                for (int p = 0; p < players.Length; p++)
+                {
+                    NetworkPlushPlayer player = players[p];
+                    if (player == null || !player.IsSpawned) continue;
+                    total++;
+                }
             }
 
-            // Light pads 1..N sequentially based strictly on how many players are in the Lobby (NOT by standing on pads!)
-            int clamped = Mathf.Clamp(total, 0, 8);
+            // Light pads 1..N sequentially based strictly on how many players are in the Lobby
+            int clamped = Mathf.Clamp(total, 0, maxCap);
             int mask = clamped > 0 ? ((1 << clamped) - 1) : 0;
 
             if (OccupiedMask.Value != mask) OccupiedMask.Value = mask;
             if (ReadyCount.Value != clamped) ReadyCount.Value = clamped;
             if (PlayerCount.Value != total) PlayerCount.Value = total;
 
-            string liveSession = ResolveLocalSessionInfoLabel(out _);
+            string liveSession = GameSessionConfig.IsPhonePartyMode
+                ? $"JOGADORES: {clamped} / {maxCap}"
+                : ResolveLocalSessionInfoLabel(out _);
             if (SessionInfo.Value.ToString() != liveSession)
             {
                 SessionInfo.Value = liveSession;
@@ -162,13 +173,14 @@ namespace PlushWorld.Lobby
 
         private void RefreshVisuals()
         {
-            int activePlayers = PlayerCount.Value;
-            if (!IsNetworkActive)
+            bool isPhoneParty = GameSessionConfig.IsPhonePartyMode;
+            int maxCap = isPhoneParty ? PhoneControllerServer.MaxPhonePartyPlayers : 8;
+            int activePlayers = isPhoneParty ? PhoneControllerServer.JoinedPlayerCount : PlayerCount.Value;
+            if (!isPhoneParty && !IsNetworkActive)
             {
-                // Offline/local fallback: count active ragdoll players in scene
                 activePlayers = FindObjectsByType<ActiveRagdollController>(FindObjectsSortMode.None).Length;
             }
-            int litCount = Mathf.Clamp(activePlayers, 0, 8);
+            int litCount = Mathf.Clamp(activePlayers, 0, maxCap);
 
             if (_padMats != null)
             {
@@ -192,29 +204,35 @@ namespace PlushWorld.Lobby
                 }
             }
 
-            string localFallbackInfo = ResolveLocalSessionInfoLabel(out Color sessionAccent);
-            string resolvedInfo = (IsNetworkActive && SessionInfo.Value.Length > 0)
+            string localFallbackInfo = isPhoneParty
+                ? $"JOGADORES: {litCount} / {maxCap}"
+                : ResolveLocalSessionInfoLabel(out Color sessionAccent);
+            Color resolvedAccent = isPhoneParty ? new Color(0.42f, 0.94f, 1.00f, 1f) : new Color(1.00f, 0.85f, 0.42f, 1f);
+            string resolvedInfo = (!isPhoneParty && IsNetworkActive && SessionInfo.Value.Length > 0)
                 ? SessionInfo.Value.ToString()
                 : localFallbackInfo;
 
-            if (resolvedInfo.StartsWith("CÓDIGO:"))
-                sessionAccent = new Color(0.42f, 0.94f, 1.00f, 1f);
+            if (isPhoneParty)
+                resolvedAccent = new Color(0.42f, 0.94f, 1.00f, 1f);
+            else if (resolvedInfo.StartsWith("CÓDIGO:"))
+                resolvedAccent = new Color(0.42f, 0.94f, 1.00f, 1f);
             else if (resolvedInfo.Contains("LAN"))
-                sessionAccent = new Color(0.54f, 0.82f, 1.00f, 1f);
+                resolvedAccent = new Color(0.54f, 0.82f, 1.00f, 1f);
             else
-                sessionAccent = new Color(1.00f, 0.85f, 0.42f, 1f);
+                resolvedAccent = new Color(1.00f, 0.85f, 0.42f, 1f);
 
             if (boardText != null)
             {
-                string fmt = string.IsNullOrEmpty(boardLabelFormat) ? "READY: {0} / 8" : boardLabelFormat;
-                string readyLine = string.Format(fmt, litCount);
+                string readyLine = isPhoneParty
+                    ? $"PRONTOS: {litCount} / {maxCap}"
+                    : string.Format(string.IsNullOrEmpty(boardLabelFormat) ? "READY: {0} / 8" : boardLabelFormat, litCount);
                 if (sessionInfoText != null)
                 {
                     if (boardText.text != readyLine) boardText.text = readyLine;
                 }
                 else
                 {
-                    string hex = ColorUtility.ToHtmlStringRGB(sessionAccent);
+                    string hex = ColorUtility.ToHtmlStringRGB(resolvedAccent);
                     string combined = $"{readyLine}\n<size=68%><color=#{hex}>{resolvedInfo}</color></size>";
                     if (boardText.text != combined) boardText.text = combined;
                 }
@@ -227,7 +245,7 @@ namespace PlushWorld.Lobby
             if (sessionInfoText != null)
             {
                 if (sessionInfoText.text != resolvedInfo) sessionInfoText.text = resolvedInfo;
-                sessionInfoText.color = sessionAccent;
+                sessionInfoText.color = resolvedAccent;
             }
         }
     }

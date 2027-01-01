@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &23000927
+--- !u!1 &37618515
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,38 +127,53 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 23000928}
-  - component: {fileID: 23000929}
-  - component: {fileID: 23000930}
+  - component: {fileID: 37618516}
+  - component: {fileID: 37618518}
+  - component: {fileID: 37618517}
   m_Layer: 2
-  m_Name: Checkpoint_09
+  m_Name: BoostPad_Trigger_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &23000928
+--- !u!4 &37618516
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 23000927}
+  m_GameObject: {fileID: 37618515}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.65637046, z: -0, w: 0.75443876}
-  m_LocalPosition: {x: 31.299007, y: 6.240944, z: -78.30424}
+  m_LocalRotation: {x: -0, y: 0.8964962, z: -0, w: 0.4430515}
+  m_LocalPosition: {x: 3.9391112, y: 0.47132158, z: -5.311058}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1132725790}
+  m_Father: {fileID: 1481568355}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &23000929
+--- !u!114 &37618517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 37618515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26d9576cb8574ae4daa89bc406dd197c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceBoostPad
+  boostDuration: 1.5
+  boostImpulse: 6.2
+  retriggerCooldown: 0.65
+--- !u!65 &37618518
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 23000927}
+  m_GameObject: {fileID: 37618515}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -171,158 +186,63 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 17.5, y: 4.4, z: 3.6}
-  m_Center: {x: 0, y: 1.8, z: 0}
---- !u!114 &23000930
+  m_Size: {x: 6.4, y: 3.2, z: 6.4}
+  m_Center: {x: 0, y: 0.8, z: 0}
+--- !u!1 &145901212
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 145901213}
+  - component: {fileID: 145901215}
+  - component: {fileID: 145901214}
+  m_Layer: 2
+  m_Name: BoostPad_Trigger_02
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &145901213
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 145901212}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.56417114, z: -0, w: 0.8256579}
+  m_LocalPosition: {x: -55.633297, y: 0.7868042, z: -23.960566}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1481568355}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &145901214
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 23000927}
+  m_GameObject: {fileID: 145901212}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
+  m_Script: {fileID: 11500000, guid: 26d9576cb8574ae4daa89bc406dd197c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
-  checkpointIndex: 9
---- !u!1 &41413741
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 41413742}
-  - component: {fileID: 41413743}
-  m_Layer: 0
-  m_Name: CaveInterior_Light_4
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &41413742
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 41413741}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 18.48296, y: 11.636042, z: -63.465786}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1214772985}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!108 &41413743
-Light:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 41413741}
-  m_Enabled: 1
-  serializedVersion: 12
-  m_Type: 2
-  m_Color: {r: 1, g: 0.9, b: 0.66, a: 1}
-  m_Intensity: 34
-  m_Range: 34
-  m_SpotAngle: 30
-  m_InnerSpotAngle: 21.80208
-  m_CookieSize2D: {x: 0.5, y: 0.5}
-  m_Shadows:
-    m_Type: 0
-    m_Resolution: -1
-    m_CustomResolution: -1
-    m_Strength: 1
-    m_Bias: 0.05
-    m_NormalBias: 0.4
-    m_NearPlane: 0.2
-    m_CullingMatrixOverride:
-      e00: 1
-      e01: 0
-      e02: 0
-      e03: 0
-      e10: 0
-      e11: 1
-      e12: 0
-      e13: 0
-      e20: 0
-      e21: 0
-      e22: 1
-      e23: 0
-      e30: 0
-      e31: 0
-      e32: 0
-      e33: 1
-    m_UseCullingMatrixOverride: 0
-  m_Cookie: {fileID: 0}
-  m_DrawHalo: 0
-  m_Flare: {fileID: 0}
-  m_RenderMode: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingLayerMask: 1
-  m_Lightmapping: 4
-  m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
-  m_ColorTemperature: 6570
-  m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_UseBoundingSphereOverride: 0
-  m_UseViewFrustumForShadowCasterCull: 1
-  m_ForceVisible: 0
-  m_ShadowRadius: 0
-  m_ShadowAngle: 0
-  m_LightUnit: 1
-  m_LuxAtDistance: 1
-  m_EnableSpotReflector: 1
---- !u!1 &110799558
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 110799559}
-  - component: {fileID: 110799560}
-  - component: {fileID: 110799561}
-  m_Layer: 2
-  m_Name: Checkpoint_10
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &110799559
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 110799558}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.011078964, z: -0, w: 0.99993867}
-  m_LocalPosition: {x: 5.66691, y: 7.0311394, z: -48.627335}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1132725790}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &110799560
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceBoostPad
+  boostDuration: 1.5
+  boostImpulse: 6.2
+  retriggerCooldown: 0.65
+--- !u!65 &145901215
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 110799558}
+  m_GameObject: {fileID: 145901212}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -335,22 +255,9 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 17.5, y: 4.4, z: 3.6}
-  m_Center: {x: 0, y: 1.8, z: 0}
---- !u!114 &110799561
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 110799558}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
-  checkpointIndex: 10
---- !u!1 &129572298
+  m_Size: {x: 6.4, y: 3.2, z: 6.4}
+  m_Center: {x: 0, y: 0.8, z: 0}
+--- !u!1 &175444976
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -358,30 +265,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 129572299}
+  - component: {fileID: 175444977}
   m_Layer: 0
-  m_Name: GridSpawn_04
+  m_Name: GridSpawn_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &129572299
+--- !u!4 &175444977
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 129572298}
+  m_GameObject: {fileID: 175444976}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7039299, z: -0, w: 0.7102695}
-  m_LocalPosition: {x: 2.385161, y: 0.3246231, z: 74.654915}
+  m_LocalPosition: {x: 2.3636425, y: 0.32609558, z: 72.25501}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2010760669}
+  m_Father: {fileID: 1069989072}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &130536328
+--- !u!1 &354313439
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -389,210 +296,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 130536329}
-  - component: {fileID: 130536330}
-  - component: {fileID: 130536331}
-  m_Layer: 2
-  m_Name: Checkpoint_08
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &130536329
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 130536328}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.9583183, z: -0, w: -0.28570274}
-  m_LocalPosition: {x: 68.14842, y: 4.448536, z: -60.94871}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1132725790}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &130536330
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 130536328}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 17.5, y: 4.4, z: 3.6}
-  m_Center: {x: 0, y: 1.8, z: 0}
---- !u!114 &130536331
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 130536328}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
-  checkpointIndex: 8
---- !u!1 &153716649
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 153716650}
-  - component: {fileID: 153716651}
-  - component: {fileID: 153716652}
-  m_Layer: 2
-  m_Name: Checkpoint_01
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &153716650
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 153716649}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.83722943, z: -0, w: 0.54685175}
-  m_LocalPosition: {x: -45.648895, y: 1.5564575, z: 65.709984}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1132725790}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &153716651
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 153716649}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 17.5, y: 4.4, z: 3.6}
-  m_Center: {x: 0, y: 1.8, z: 0}
---- !u!114 &153716652
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 153716649}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
-  checkpointIndex: 1
---- !u!1 &176264151
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 176264152}
-  - component: {fileID: 176264153}
-  - component: {fileID: 176264154}
-  m_Layer: 2
-  m_Name: Checkpoint_12
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &176264152
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 176264151}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.59227407, z: -0, w: 0.80573666}
-  m_LocalPosition: {x: 42.76319, y: 3.4926872, z: 25.094326}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1132725790}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &176264153
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 176264151}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 17.5, y: 4.4, z: 3.6}
-  m_Center: {x: 0, y: 1.8, z: 0}
---- !u!114 &176264154
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 176264151}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
-  checkpointIndex: 12
---- !u!1 &179420756
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 179420757}
-  - component: {fileID: 179420758}
-  - component: {fileID: 179420759}
+  - component: {fileID: 354313440}
+  - component: {fileID: 354313441}
+  - component: {fileID: 354313442}
   m_Layer: 2
   m_Name: Checkpoint_13
   m_TagString: Untagged
@@ -600,28 +306,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &179420757
+--- !u!4 &354313440
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 179420756}
+  m_GameObject: {fileID: 354313439}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.0127248, z: -0, w: 0.99991906}
   m_LocalPosition: {x: 73.02246, y: 1.9484558, z: 50.72789}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1132725790}
+  m_Father: {fileID: 1195924972}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &179420758
+--- !u!65 &354313441
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 179420756}
+  m_GameObject: {fileID: 354313439}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -636,117 +342,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 17.5, y: 4.4, z: 3.6}
   m_Center: {x: 0, y: 1.8, z: 0}
---- !u!114 &179420759
+--- !u!114 &354313442
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 179420756}
+  m_GameObject: {fileID: 354313439}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
   checkpointIndex: 13
---- !u!1 &227754900
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 227754901}
-  - component: {fileID: 227754902}
-  m_Layer: 0
-  m_Name: CaveInterior_Light_2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &227754901
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 227754900}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 49.723717, y: 10.34474, z: -69.62647}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1214772985}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!108 &227754902
-Light:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 227754900}
-  m_Enabled: 1
-  serializedVersion: 12
-  m_Type: 2
-  m_Color: {r: 0.45, g: 0.9, b: 1, a: 1}
-  m_Intensity: 34
-  m_Range: 34
-  m_SpotAngle: 30
-  m_InnerSpotAngle: 21.80208
-  m_CookieSize2D: {x: 0.5, y: 0.5}
-  m_Shadows:
-    m_Type: 0
-    m_Resolution: -1
-    m_CustomResolution: -1
-    m_Strength: 1
-    m_Bias: 0.05
-    m_NormalBias: 0.4
-    m_NearPlane: 0.2
-    m_CullingMatrixOverride:
-      e00: 1
-      e01: 0
-      e02: 0
-      e03: 0
-      e10: 0
-      e11: 1
-      e12: 0
-      e13: 0
-      e20: 0
-      e21: 0
-      e22: 1
-      e23: 0
-      e30: 0
-      e31: 0
-      e32: 0
-      e33: 1
-    m_UseCullingMatrixOverride: 0
-  m_Cookie: {fileID: 0}
-  m_DrawHalo: 0
-  m_Flare: {fileID: 0}
-  m_RenderMode: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingLayerMask: 1
-  m_Lightmapping: 4
-  m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
-  m_ColorTemperature: 6570
-  m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_UseBoundingSphereOverride: 0
-  m_UseViewFrustumForShadowCasterCull: 1
-  m_ForceVisible: 0
-  m_ShadowRadius: 0
-  m_ShadowAngle: 0
-  m_LightUnit: 1
-  m_LuxAtDistance: 1
-  m_EnableSpotReflector: 1
---- !u!1001 &370332745
+--- !u!1001 &435943944
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -1138,6 +747,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
       objectReference: {fileID: 2100000, guid: 719a07a58cf83f148b41e280e8b0363c, type: 2}
+    - target: {fileID: -5918692502035126441, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e1e1582c67d280f429c7ddff6bf8a2ff, type: 2}
     - target: {fileID: -5892068517921352586, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
       propertyPath: m_CastShadows
       value: 0
@@ -1374,6 +987,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 109674201f2584f41bbb610edf05272b, type: 2}
+    - target: {fileID: -2706777052290307203, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e1e1582c67d280f429c7ddff6bf8a2ff, type: 2}
     - target: {fileID: -2680598380348606159, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
       propertyPath: m_CastShadows
       value: 0
@@ -1390,6 +1007,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
       objectReference: {fileID: 2100000, guid: 719a07a58cf83f148b41e280e8b0363c, type: 2}
+    - target: {fileID: -2668012779373173097, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e1e1582c67d280f429c7ddff6bf8a2ff, type: 2}
     - target: {fileID: -2574837032327274563, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
       propertyPath: m_CastShadows
       value: 0
@@ -1746,10 +1367,6 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 3b14d6ff37133b346a01f153eecd4f02, type: 2}
-    - target: {fileID: 707027967617065697, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
-      value: 
-      objectReference: {fileID: 2100000, guid: e1e1582c67d280f429c7ddff6bf8a2ff, type: 2}
     - target: {fileID: 919132149155446097, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
       propertyPath: m_Name
       value: Map_PlushCircuit_Final
@@ -2242,10 +1859,6 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 3b14d6ff37133b346a01f153eecd4f02, type: 2}
-    - target: {fileID: 4955963437256402070, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
-      value: 
-      objectReference: {fileID: 2100000, guid: e1e1582c67d280f429c7ddff6bf8a2ff, type: 2}
     - target: {fileID: 5077896727088866250, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
       propertyPath: m_Layer
       value: 12
@@ -2382,10 +1995,6 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 3b14d6ff37133b346a01f153eecd4f02, type: 2}
-    - target: {fileID: 5843574219486575981, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
-      value: 
-      objectReference: {fileID: 2100000, guid: e1e1582c67d280f429c7ddff6bf8a2ff, type: 2}
     - target: {fileID: 5846773072266658468, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
       propertyPath: m_CastShadows
       value: 0
@@ -2744,82 +2353,82 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6063729462945169330, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1229780920}
+      addedObject: {fileID: 813986250}
     - targetCorrespondingSourceObject: {fileID: -6093291275117250452, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 370332759}
+      addedObject: {fileID: 435943958}
     - targetCorrespondingSourceObject: {fileID: 5224650075196813606, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 370332758}
+      addedObject: {fileID: 435943957}
     - targetCorrespondingSourceObject: {fileID: -3652335254626487900, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 370332757}
+      addedObject: {fileID: 435943956}
     - targetCorrespondingSourceObject: {fileID: 8363948230460069630, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1001514678}
+      addedObject: {fileID: 714626211}
     - targetCorrespondingSourceObject: {fileID: -6614822514717168543, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 370332756}
+      addedObject: {fileID: 435943955}
     - targetCorrespondingSourceObject: {fileID: 5077896727088866250, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 370332755}
+      addedObject: {fileID: 435943954}
     - targetCorrespondingSourceObject: {fileID: -6711412981083115050, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1248658428}
+      addedObject: {fileID: 1924463041}
   m_SourcePrefab: {fileID: 100100000, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
---- !u!23 &370332746 stripped
+--- !u!23 &435943945 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -7100019038927478091, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
-  m_PrefabInstance: {fileID: 370332745}
+  m_PrefabInstance: {fileID: 435943944}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &370332747 stripped
+--- !u!1 &435943946 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8363948230460069630, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
-  m_PrefabInstance: {fileID: 370332745}
+  m_PrefabInstance: {fileID: 435943944}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &370332748 stripped
+--- !u!1 &435943947 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6063729462945169330, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
-  m_PrefabInstance: {fileID: 370332745}
+  m_PrefabInstance: {fileID: 435943944}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &370332749 stripped
+--- !u!1 &435943948 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6711412981083115050, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
-  m_PrefabInstance: {fileID: 370332745}
+  m_PrefabInstance: {fileID: 435943944}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &370332750 stripped
+--- !u!1 &435943949 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5077896727088866250, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
-  m_PrefabInstance: {fileID: 370332745}
+  m_PrefabInstance: {fileID: 435943944}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &370332751 stripped
+--- !u!1 &435943950 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6614822514717168543, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
-  m_PrefabInstance: {fileID: 370332745}
+  m_PrefabInstance: {fileID: 435943944}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &370332752 stripped
+--- !u!1 &435943951 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -3652335254626487900, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
-  m_PrefabInstance: {fileID: 370332745}
+  m_PrefabInstance: {fileID: 435943944}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &370332753 stripped
+--- !u!1 &435943952 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5224650075196813606, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
-  m_PrefabInstance: {fileID: 370332745}
+  m_PrefabInstance: {fileID: 435943944}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &370332754 stripped
+--- !u!1 &435943953 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6093291275117250452, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
-  m_PrefabInstance: {fileID: 370332745}
+  m_PrefabInstance: {fileID: 435943944}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &370332755
+--- !u!64 &435943954
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 370332750}
-  m_Material: {fileID: 13400000, guid: 8f4993c8b544ff04db2bfcdf223f8856, type: 2}
+  m_GameObject: {fileID: 435943949}
+  m_Material: {fileID: 13400000, guid: 628c107de621d634fad11710d210cace, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -2834,14 +2443,14 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2069165580898435710, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
---- !u!64 &370332756
+--- !u!64 &435943955
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 370332751}
-  m_Material: {fileID: 13400000, guid: 8f4993c8b544ff04db2bfcdf223f8856, type: 2}
+  m_GameObject: {fileID: 435943950}
+  m_Material: {fileID: 13400000, guid: 628c107de621d634fad11710d210cace, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -2856,14 +2465,14 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 6666063650431109437, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
---- !u!64 &370332757
+--- !u!64 &435943956
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 370332752}
-  m_Material: {fileID: 13400000, guid: 8f4993c8b544ff04db2bfcdf223f8856, type: 2}
+  m_GameObject: {fileID: 435943951}
+  m_Material: {fileID: 13400000, guid: 628c107de621d634fad11710d210cace, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -2878,14 +2487,14 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -2162706399012676292, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
---- !u!64 &370332758
+--- !u!64 &435943957
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 370332753}
-  m_Material: {fileID: 13400000, guid: 8f4993c8b544ff04db2bfcdf223f8856, type: 2}
+  m_GameObject: {fileID: 435943952}
+  m_Material: {fileID: 13400000, guid: 628c107de621d634fad11710d210cace, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -2900,14 +2509,14 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1690737594037231513, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
---- !u!64 &370332759
+--- !u!64 &435943958
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 370332754}
-  m_Material: {fileID: 13400000, guid: 8f4993c8b544ff04db2bfcdf223f8856, type: 2}
+  m_GameObject: {fileID: 435943953}
+  m_Material: {fileID: 13400000, guid: 628c107de621d634fad11710d210cace, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -2922,7 +2531,7 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 6290471383272743507, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
---- !u!1 &555415200
+--- !u!1 &445296027
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2930,365 +2539,38 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 555415201}
-  - component: {fileID: 555415202}
-  m_Layer: 0
-  m_Name: CaveInterior_Light_5
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &555415201
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555415200}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.66691, y: 11.63114, z: -48.627335}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1214772985}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!108 &555415202
-Light:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555415200}
-  m_Enabled: 1
-  serializedVersion: 12
-  m_Type: 2
-  m_Color: {r: 0.76, g: 0.64, b: 1, a: 1}
-  m_Intensity: 34
-  m_Range: 34
-  m_SpotAngle: 30
-  m_InnerSpotAngle: 21.80208
-  m_CookieSize2D: {x: 0.5, y: 0.5}
-  m_Shadows:
-    m_Type: 0
-    m_Resolution: -1
-    m_CustomResolution: -1
-    m_Strength: 1
-    m_Bias: 0.05
-    m_NormalBias: 0.4
-    m_NearPlane: 0.2
-    m_CullingMatrixOverride:
-      e00: 1
-      e01: 0
-      e02: 0
-      e03: 0
-      e10: 0
-      e11: 1
-      e12: 0
-      e13: 0
-      e20: 0
-      e21: 0
-      e22: 1
-      e23: 0
-      e30: 0
-      e31: 0
-      e32: 0
-      e33: 1
-    m_UseCullingMatrixOverride: 0
-  m_Cookie: {fileID: 0}
-  m_DrawHalo: 0
-  m_Flare: {fileID: 0}
-  m_RenderMode: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingLayerMask: 1
-  m_Lightmapping: 4
-  m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
-  m_ColorTemperature: 6570
-  m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_UseBoundingSphereOverride: 0
-  m_UseViewFrustumForShadowCasterCull: 1
-  m_ForceVisible: 0
-  m_ShadowRadius: 0
-  m_ShadowAngle: 0
-  m_LightUnit: 1
-  m_LuxAtDistance: 1
-  m_EnableSpotReflector: 1
---- !u!1 &640792611
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 640792612}
-  - component: {fileID: 640792614}
-  - component: {fileID: 640792613}
+  - component: {fileID: 445296028}
+  - component: {fileID: 445296029}
+  - component: {fileID: 445296030}
   m_Layer: 2
-  m_Name: BoostPad_Trigger_05
+  m_Name: Checkpoint_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &640792612
+--- !u!4 &445296028
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 640792611}
+  m_GameObject: {fileID: 445296027}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7251125, z: -0, w: 0.6886304}
-  m_LocalPosition: {x: 29.12842, y: 0.38372803, z: 69.7033}
+  m_LocalRotation: {x: -0, y: -0.83722943, z: -0, w: 0.54685175}
+  m_LocalPosition: {x: -45.648895, y: 1.5564575, z: 65.709984}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1673317720}
+  m_Father: {fileID: 1195924972}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &640792613
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 640792611}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26d9576cb8574ae4daa89bc406dd197c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceBoostPad
-  boostDuration: 1.5
-  boostImpulse: 6.2
-  retriggerCooldown: 0.65
---- !u!65 &640792614
+--- !u!65 &445296029
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 640792611}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 6.4, y: 3.2, z: 6.4}
-  m_Center: {x: 0, y: 0.8, z: 0}
---- !u!1 &671005205
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 671005206}
-  m_Layer: 0
-  m_Name: GridSpawn_01
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &671005206
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 671005205}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7039299, z: -0, w: 0.7102695}
-  m_LocalPosition: {x: 2.3206053, y: 0.32902527, z: 67.45521}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2010760669}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &786160891
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 786160892}
-  - component: {fileID: 786160894}
-  - component: {fileID: 786160893}
-  m_Layer: 2
-  m_Name: JumpRamp_Launch_01
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &786160892
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 786160891}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.97594017, z: -0, w: -0.21803856}
-  m_LocalPosition: {x: -68.63783, y: 2.4443321, z: 42.343517}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1501310959}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &786160893
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 786160891}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c7778eacfba26584186f4704ffbeecbf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceJumpRamp
-  forwardLaunchImpulse: 3.2
-  upwardLaunchImpulse: 6.2
-  minRequiredSpeed: 3.2
-  retriggerCooldown: 0.85
---- !u!65 &786160894
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 786160891}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 10.5, y: 3.8, z: 4.4}
-  m_Center: {x: 0, y: 0.9, z: 0}
---- !u!1 &802690379
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 802690380}
-  m_Layer: 0
-  m_Name: GridSpawn_07
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &802690380
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 802690379}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.70719516, z: -0, w: 0.70701844}
-  m_LocalPosition: {x: 6.9934955, y: 0.32675934, z: 72.23325}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2010760669}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &839389249
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 839389250}
-  m_Layer: 0
-  m_Name: GridSpawn_08
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &839389250
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 839389249}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.70719516, z: -0, w: 0.70701844}
-  m_LocalPosition: {x: 6.992896, y: 0.32561493, z: 74.633255}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2010760669}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &874259588
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 874259591}
-  - component: {fileID: 874259590}
-  - component: {fileID: 874259589}
-  m_Layer: 2
-  m_Name: Checkpoint_14
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &874259589
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 874259588}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
-  checkpointIndex: 14
---- !u!65 &874259590
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 874259588}
+  m_GameObject: {fileID: 445296027}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -3303,22 +2585,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 17.5, y: 4.4, z: 3.6}
   m_Center: {x: 0, y: 1.8, z: 0}
---- !u!4 &874259591
-Transform:
+--- !u!114 &445296030
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 874259588}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7085549, z: -0, w: 0.70565575}
-  m_LocalPosition: {x: 39.45839, y: 1.443367, z: 72.07717}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1132725790}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &992072271
+  m_GameObject: {fileID: 445296027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
+  checkpointIndex: 1
+--- !u!1 &453190797
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3326,38 +2606,38 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 992072272}
-  - component: {fileID: 992072273}
-  - component: {fileID: 992072274}
+  - component: {fileID: 453190798}
+  - component: {fileID: 453190799}
+  - component: {fileID: 453190800}
   m_Layer: 2
-  m_Name: Checkpoint_06
+  m_Name: Checkpoint_11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &992072272
+--- !u!4 &453190798
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 992072271}
+  m_GameObject: {fileID: 453190797}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.79844487, z: -0, w: 0.602068}
-  m_LocalPosition: {x: 18.994806, y: 1.4810743, z: -13.805118}
+  m_LocalRotation: {x: -0, y: 0.12957136, z: -0, w: 0.9915701}
+  m_LocalPosition: {x: 17.67988, y: 6.4393735, z: -6.282114}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1132725790}
+  m_Father: {fileID: 1195924972}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &992072273
+--- !u!65 &453190799
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 992072271}
+  m_GameObject: {fileID: 453190797}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -3372,42 +2652,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 17.5, y: 4.4, z: 3.6}
   m_Center: {x: 0, y: 1.8, z: 0}
---- !u!114 &992072274
+--- !u!114 &453190800
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 992072271}
+  m_GameObject: {fileID: 453190797}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
-  checkpointIndex: 6
---- !u!64 &1001514678
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 370332747}
-  m_Material: {fileID: 13400000, guid: 8f4993c8b544ff04db2bfcdf223f8856, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -4911444302050039600, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
---- !u!1 &1132725789
+  checkpointIndex: 11
+--- !u!1 &478977858
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3415,294 +2673,38 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1132725790}
-  m_Layer: 0
-  m_Name: 01_Checkpoints
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1132725790
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1132725789}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1929246230}
-  - {fileID: 153716650}
-  - {fileID: 1572678276}
-  - {fileID: 1748713058}
-  - {fileID: 1959919575}
-  - {fileID: 1303592572}
-  - {fileID: 992072272}
-  - {fileID: 1748932885}
-  - {fileID: 130536329}
-  - {fileID: 23000928}
-  - {fileID: 110799559}
-  - {fileID: 1408736313}
-  - {fileID: 176264152}
-  - {fileID: 179420757}
-  - {fileID: 874259591}
-  m_Father: {fileID: 1739047184}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1189315824
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1189315825}
-  - component: {fileID: 1189315826}
-  m_Layer: 0
-  m_Name: PlushCircuit_KeySun
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1189315825
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1189315824}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.3889642, y: -0.26709482, z: 0.11891828, w: 0.87362784}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1214772985}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!108 &1189315826
-Light:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1189315824}
-  m_Enabled: 1
-  serializedVersion: 12
-  m_Type: 1
-  m_Color: {r: 1, g: 0.95, b: 0.86, a: 1}
-  m_Intensity: 1.4
-  m_Range: 10
-  m_SpotAngle: 30
-  m_InnerSpotAngle: 21.80208
-  m_CookieSize2D: {x: 0.5, y: 0.5}
-  m_Shadows:
-    m_Type: 2
-    m_Resolution: -1
-    m_CustomResolution: -1
-    m_Strength: 0.42
-    m_Bias: 0.05
-    m_NormalBias: 0.4
-    m_NearPlane: 0.2
-    m_CullingMatrixOverride:
-      e00: 1
-      e01: 0
-      e02: 0
-      e03: 0
-      e10: 0
-      e11: 1
-      e12: 0
-      e13: 0
-      e20: 0
-      e21: 0
-      e22: 1
-      e23: 0
-      e30: 0
-      e31: 0
-      e32: 0
-      e33: 1
-    m_UseCullingMatrixOverride: 0
-  m_Cookie: {fileID: 0}
-  m_DrawHalo: 0
-  m_Flare: {fileID: 0}
-  m_RenderMode: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingLayerMask: 1
-  m_Lightmapping: 4
-  m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
-  m_ColorTemperature: 6570
-  m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_UseBoundingSphereOverride: 0
-  m_UseViewFrustumForShadowCasterCull: 1
-  m_ForceVisible: 0
-  m_ShadowRadius: 0
-  m_ShadowAngle: 0
-  m_LightUnit: 1
-  m_LuxAtDistance: 1
-  m_EnableSpotReflector: 1
---- !u!1 &1214772984
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1214772985}
-  m_Layer: 0
-  m_Name: 04_Lighting
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1214772985
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1214772984}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1189315825}
-  - {fileID: 2068450161}
-  - {fileID: 227754901}
-  - {fileID: 1342951461}
-  - {fileID: 41413742}
-  - {fileID: 555415201}
-  - {fileID: 1759949934}
-  m_Father: {fileID: 1739047184}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &1229780920
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 370332748}
-  m_Material: {fileID: 13400000, guid: 8f4993c8b544ff04db2bfcdf223f8856, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -1812268473738011749, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
---- !u!64 &1248658428
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 370332749}
-  m_Material: {fileID: 13400000, guid: 8f4993c8b544ff04db2bfcdf223f8856, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 7685780227360755423, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
---- !u!1 &1284459075
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1284459076}
-  m_Layer: 0
-  m_Name: GridSpawn_06
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1284459076
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1284459075}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.70719516, z: -0, w: 0.70701844}
-  m_LocalPosition: {x: 6.9940953, y: 0.32791138, z: 69.83326}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2010760669}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1303592571
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1303592572}
-  - component: {fileID: 1303592573}
-  - component: {fileID: 1303592574}
+  - component: {fileID: 478977859}
+  - component: {fileID: 478977860}
+  - component: {fileID: 478977861}
   m_Layer: 2
-  m_Name: Checkpoint_05
+  m_Name: Checkpoint_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1303592572
+--- !u!4 &478977859
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1303592571}
+  m_GameObject: {fileID: 478977858}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.6712521, z: -0, w: 0.7412292}
-  m_LocalPosition: {x: -18.85025, y: 1.6648135, z: 4.650852}
+  m_LocalRotation: {x: -0, y: 0.97607183, z: -0, w: -0.21744831}
+  m_LocalPosition: {x: -72.98403, y: 1.8325768, z: 32.84434}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1132725790}
+  m_Father: {fileID: 1195924972}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1303592573
+--- !u!65 &478977860
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1303592571}
+  m_GameObject: {fileID: 478977858}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -3717,20 +2719,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 17.5, y: 4.4, z: 3.6}
   m_Center: {x: 0, y: 1.8, z: 0}
---- !u!114 &1303592574
+--- !u!114 &478977861
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1303592571}
+  m_GameObject: {fileID: 478977858}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
-  checkpointIndex: 5
---- !u!1 &1342951460
+  checkpointIndex: 2
+--- !u!1 &608617457
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3738,8 +2740,75 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1342951461}
-  - component: {fileID: 1342951462}
+  - component: {fileID: 608617458}
+  - component: {fileID: 608617459}
+  - component: {fileID: 608617460}
+  m_Layer: 2
+  m_Name: Checkpoint_09
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &608617458
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608617457}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.65637046, z: -0, w: 0.75443876}
+  m_LocalPosition: {x: 31.299007, y: 6.240944, z: -78.30424}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1195924972}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &608617459
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608617457}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 17.5, y: 4.4, z: 3.6}
+  m_Center: {x: 0, y: 1.8, z: 0}
+--- !u!114 &608617460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608617457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
+  checkpointIndex: 9
+--- !u!1 &627535116
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 627535117}
+  - component: {fileID: 627535118}
   m_Layer: 0
   m_Name: CaveInterior_Light_3
   m_TagString: Untagged
@@ -3747,28 +2816,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1342951461
+--- !u!4 &627535117
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1342951460}
+  m_GameObject: {fileID: 627535116}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 31.299007, y: 11.640944, z: -78.30424}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1214772985}
+  m_Father: {fileID: 662245464}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!108 &1342951462
+--- !u!108 &627535118
 Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1342951460}
+  m_GameObject: {fileID: 627535116}
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 2
@@ -3827,7 +2896,7 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!1 &1408736312
+--- !u!1 &662245463
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3835,238 +2904,37 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1408736313}
-  - component: {fileID: 1408736314}
-  - component: {fileID: 1408736315}
-  m_Layer: 2
-  m_Name: Checkpoint_11
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1408736313
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1408736312}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.12957136, z: -0, w: 0.9915701}
-  m_LocalPosition: {x: 17.67988, y: 6.4393735, z: -6.282114}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1132725790}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1408736314
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1408736312}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 17.5, y: 4.4, z: 3.6}
-  m_Center: {x: 0, y: 1.8, z: 0}
---- !u!114 &1408736315
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1408736312}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
-  checkpointIndex: 11
---- !u!1 &1451070490
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1451070491}
-  - component: {fileID: 1451070493}
-  - component: {fileID: 1451070492}
-  m_Layer: 2
-  m_Name: BoostPad_Trigger_04
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1451070491
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1451070490}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.17108907, z: -0, w: 0.9852556}
-  m_LocalPosition: {x: 12.227378, y: 6.7156315, z: -24.057148}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1673317720}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1451070492
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1451070490}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26d9576cb8574ae4daa89bc406dd197c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceBoostPad
-  boostDuration: 1.5
-  boostImpulse: 6.2
-  retriggerCooldown: 0.65
---- !u!65 &1451070493
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1451070490}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 6.4, y: 3.2, z: 6.4}
-  m_Center: {x: 0, y: 0.8, z: 0}
---- !u!1 &1499160354
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1499160355}
-  - component: {fileID: 1499160357}
-  - component: {fileID: 1499160356}
-  m_Layer: 2
-  m_Name: BoostPad_Trigger_01
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1499160355
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1499160354}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.96955764, z: -0, w: -0.24486324}
-  m_LocalPosition: {x: -66.57331, y: 1.3216438, z: 46.49316}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1673317720}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1499160356
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1499160354}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26d9576cb8574ae4daa89bc406dd197c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceBoostPad
-  boostDuration: 1.5
-  boostImpulse: 6.2
-  retriggerCooldown: 0.65
---- !u!65 &1499160357
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1499160354}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 6.4, y: 3.2, z: 6.4}
-  m_Center: {x: 0, y: 0.8, z: 0}
---- !u!1 &1501310958
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1501310959}
+  - component: {fileID: 662245464}
   m_Layer: 0
-  m_Name: 03_JumpRamps
+  m_Name: 04_Lighting
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1501310959
+--- !u!4 &662245464
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1501310958}
+  m_GameObject: {fileID: 662245463}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 786160892}
-  - {fileID: 1950679688}
-  - {fileID: 1610584964}
-  m_Father: {fileID: 1739047184}
+  - {fileID: 963122556}
+  - {fileID: 1147766400}
+  - {fileID: 1634852651}
+  - {fileID: 627535117}
+  - {fileID: 1640204287}
+  - {fileID: 1312645124}
+  - {fileID: 1819612399}
+  m_Father: {fileID: 2092339662}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1572678275
+--- !u!1 &699516285
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4074,38 +2942,38 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1572678276}
-  - component: {fileID: 1572678277}
-  - component: {fileID: 1572678278}
+  - component: {fileID: 699516286}
+  - component: {fileID: 699516287}
+  - component: {fileID: 699516288}
   m_Layer: 2
-  m_Name: Checkpoint_02
+  m_Name: Checkpoint_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1572678276
+--- !u!4 &699516286
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1572678275}
+  m_GameObject: {fileID: 699516285}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.97607183, z: -0, w: -0.21744831}
-  m_LocalPosition: {x: -72.98403, y: 1.8325768, z: 32.84434}
+  m_LocalRotation: {x: -0, y: 0.5175087, z: -0, w: 0.85567796}
+  m_LocalPosition: {x: -52.460445, y: 1.8358955, z: -22.52455}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1132725790}
+  m_Father: {fileID: 1195924972}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1572678277
+--- !u!65 &699516287
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1572678275}
+  m_GameObject: {fileID: 699516285}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -4120,20 +2988,64 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 17.5, y: 4.4, z: 3.6}
   m_Center: {x: 0, y: 1.8, z: 0}
---- !u!114 &1572678278
+--- !u!114 &699516288
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1572678275}
+  m_GameObject: {fileID: 699516285}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
-  checkpointIndex: 2
---- !u!1 &1582280750
+  checkpointIndex: 4
+--- !u!64 &714626211
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 435943946}
+  m_Material: {fileID: 13400000, guid: 8f4993c8b544ff04db2bfcdf223f8856, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4911444302050039600, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
+--- !u!64 &813986250
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 435943947}
+  m_Material: {fileID: 13400000, guid: 628c107de621d634fad11710d210cace, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -1812268473738011749, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
+--- !u!1 &963122555
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4141,30 +3053,96 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1582280751}
+  - component: {fileID: 963122556}
+  - component: {fileID: 963122557}
   m_Layer: 0
-  m_Name: GridSpawn_02
+  m_Name: PlushCircuit_KeySun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1582280751
+--- !u!4 &963122556
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1582280750}
+  m_GameObject: {fileID: 963122555}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7039299, z: -0, w: 0.7102695}
-  m_LocalPosition: {x: 2.3421237, y: 0.32756042, z: 69.85511}
+  m_LocalRotation: {x: 0.3889642, y: -0.26709482, z: 0.11891828, w: 0.87362784}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2010760669}
+  m_Father: {fileID: 662245464}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1610584963
+--- !u!108 &963122557
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963122555}
+  m_Enabled: 1
+  serializedVersion: 12
+  m_Type: 1
+  m_Color: {r: 1, g: 0.95, b: 0.86, a: 1}
+  m_Intensity: 1.4
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 2
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 0.42
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!1 &972433584
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4172,38 +3150,38 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1610584964}
-  - component: {fileID: 1610584966}
-  - component: {fileID: 1610584965}
+  - component: {fileID: 972433585}
+  - component: {fileID: 972433587}
+  - component: {fileID: 972433586}
   m_Layer: 2
-  m_Name: JumpRamp_Launch_03
+  m_Name: JumpRamp_Launch_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1610584964
+--- !u!4 &972433585
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1610584963}
+  m_GameObject: {fileID: 972433584}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.36947265, z: -0, w: 0.92924166}
-  m_LocalPosition: {x: 27.760323, y: 5.1496773, z: 16.871403}
+  m_LocalRotation: {x: -0, y: 0.97594017, z: -0, w: -0.21803856}
+  m_LocalPosition: {x: -68.63783, y: 2.4443321, z: 42.343517}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1501310959}
+  m_Father: {fileID: 1457679474}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1610584965
+--- !u!114 &972433586
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1610584963}
+  m_GameObject: {fileID: 972433584}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c7778eacfba26584186f4704ffbeecbf, type: 3}
@@ -4213,13 +3191,13 @@ MonoBehaviour:
   upwardLaunchImpulse: 6.2
   minRequiredSpeed: 3.2
   retriggerCooldown: 0.85
---- !u!65 &1610584966
+--- !u!65 &972433587
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1610584963}
+  m_GameObject: {fileID: 972433584}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -4234,7 +3212,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 10.5, y: 3.8, z: 4.4}
   m_Center: {x: 0, y: 0.9, z: 0}
---- !u!1 &1673317719
+--- !u!1 &1035409818
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4242,123 +3220,105 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1673317720}
-  m_Layer: 0
-  m_Name: 02_BoostPads
+  - component: {fileID: 1035409819}
+  - component: {fileID: 1035409820}
+  - component: {fileID: 1035409821}
+  m_Layer: 2
+  m_Name: Checkpoint_00
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1673317720
+--- !u!4 &1035409819
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1673317719}
+  m_GameObject: {fileID: 1035409818}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0.7020624, z: -0, w: 0.7121154}
+  m_LocalPosition: {x: -3.4481294, y: 1.4456024, z: 71.12768}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1499160355}
-  - {fileID: 1920991730}
-  - {fileID: 1850135141}
-  - {fileID: 1451070491}
-  - {fileID: 640792612}
-  - {fileID: 2059197642}
-  m_Father: {fileID: 1739047184}
+  m_Children: []
+  m_Father: {fileID: 1195924972}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1739047182
-GameObject:
+--- !u!65 &1035409820
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1739047184}
-  - component: {fileID: 1739047183}
-  m_Layer: 0
-  m_Name: PlushCircuit_Systems
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1739047183
+  m_GameObject: {fileID: 1035409818}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 17.5, y: 4.4, z: 3.6}
+  m_Center: {x: 0, y: 1.8, z: 0}
+--- !u!114 &1035409821
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1739047182}
+  m_GameObject: {fileID: 1035409818}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d2a36505a51c3c479eb933a0e9fbe9a, type: 3}
+  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceManager
-  miniBikePrefab: {fileID: 8685097772286796999, guid: d362faf71c0655a4da79db0725975aed, type: 3}
-  kartPrefab: {fileID: 2747541466580985414, guid: 1c259ff1de6c9624e9b235181add4a19, type: 3}
-  fallbackGiraPrefab: {fileID: 3550444966791738618, guid: 8df11affe9dcc3d48b3f29d2dafbc5ce, type: 3}
-  gridSpawns:
-  - {fileID: 671005206}
-  - {fileID: 1582280751}
-  - {fileID: 1747202620}
-  - {fileID: 129572299}
-  - {fileID: 1975615788}
-  - {fileID: 1284459076}
-  - {fileID: 802690380}
-  - {fileID: 839389250}
-  checkpoints:
-  - {fileID: 1929246232}
-  - {fileID: 153716652}
-  - {fileID: 1572678278}
-  - {fileID: 1748713060}
-  - {fileID: 1959919577}
-  - {fileID: 1303592574}
-  - {fileID: 992072274}
-  - {fileID: 1748932887}
-  - {fileID: 130536331}
-  - {fileID: 23000930}
-  - {fileID: 110799561}
-  - {fileID: 1408736315}
-  - {fileID: 176264154}
-  - {fileID: 179420759}
-  - {fileID: 874259589}
-  startArchRenderer: {fileID: 370332746}
-  hudFont: {fileID: 11400000, guid: 5ae6b4b5d21d1ce439585ad730b44ad4, type: 2}
-  panelCardboardSprite: {fileID: 21300000, guid: b6a83d4df47320842ae3cd29d1fc4956, type: 3}
-  panelCreamSprite: {fileID: 21300000, guid: 069d03a16041b5c4981febc78e4f616d, type: 3}
-  totalLaps: 2
-  countdownDuration: 3.5
-  postFirstFinishWaitSeconds: 10
-  resultsDisplaySeconds: 4.5
-  fallOutMinY: -10
-  upsideDownRespawnDelay: 2.5
---- !u!4 &1739047184
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
+  checkpointIndex: 0
+--- !u!1 &1069989071
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1069989072}
+  m_Layer: 0
+  m_Name: 00_GridSpawns
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1069989072
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1739047182}
+  m_GameObject: {fileID: 1069989071}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2010760669}
-  - {fileID: 1132725790}
-  - {fileID: 1673317720}
-  - {fileID: 1501310959}
-  - {fileID: 1214772985}
-  m_Father: {fileID: 0}
+  - {fileID: 1473410653}
+  - {fileID: 1676248854}
+  - {fileID: 175444977}
+  - {fileID: 1933120701}
+  - {fileID: 2048508615}
+  - {fileID: 1882405068}
+  - {fileID: 1964086408}
+  - {fileID: 1886333146}
+  m_Father: {fileID: 2092339662}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1747202619
+--- !u!1 &1078738447
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4366,30 +3326,69 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1747202620}
-  m_Layer: 0
-  m_Name: GridSpawn_03
+  - component: {fileID: 1078738448}
+  - component: {fileID: 1078738450}
+  - component: {fileID: 1078738449}
+  m_Layer: 2
+  m_Name: JumpRamp_Launch_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1747202620
+--- !u!4 &1078738448
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1747202619}
+  m_GameObject: {fileID: 1078738447}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7039299, z: -0, w: 0.7102695}
-  m_LocalPosition: {x: 2.3636425, y: 0.32609558, z: 72.25501}
+  m_LocalRotation: {x: -0, y: 0.16069694, z: -0, w: 0.9870038}
+  m_LocalPosition: {x: 13.762442, y: 7.9199963, z: -19.636524}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2010760669}
+  m_Father: {fileID: 1457679474}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1748713057
+--- !u!114 &1078738449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1078738447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7778eacfba26584186f4704ffbeecbf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceJumpRamp
+  forwardLaunchImpulse: 4
+  upwardLaunchImpulse: 6.8
+  minRequiredSpeed: 3.2
+  retriggerCooldown: 0.85
+--- !u!65 &1078738450
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1078738447}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10.5, y: 3.8, z: 4.4}
+  m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!1 &1117286369
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4397,9 +3396,593 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1748713058}
-  - component: {fileID: 1748713059}
-  - component: {fileID: 1748713060}
+  - component: {fileID: 1117286370}
+  - component: {fileID: 1117286371}
+  - component: {fileID: 1117286372}
+  m_Layer: 2
+  m_Name: Checkpoint_10
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1117286370
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117286369}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.011078964, z: -0, w: 0.99993867}
+  m_LocalPosition: {x: 5.66691, y: 7.0311394, z: -48.627335}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1195924972}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1117286371
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117286369}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 17.5, y: 4.4, z: 3.6}
+  m_Center: {x: 0, y: 1.8, z: 0}
+--- !u!114 &1117286372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117286369}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
+  checkpointIndex: 10
+--- !u!1 &1147766399
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1147766400}
+  - component: {fileID: 1147766401}
+  m_Layer: 0
+  m_Name: CaveInterior_Light_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1147766400
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147766399}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 68.14842, y: 9.048536, z: -60.94871}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 662245464}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!108 &1147766401
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147766399}
+  m_Enabled: 1
+  serializedVersion: 12
+  m_Type: 2
+  m_Color: {r: 1, g: 0.88, b: 0.64, a: 1}
+  m_Intensity: 34
+  m_Range: 34
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!1 &1195924971
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1195924972}
+  m_Layer: 0
+  m_Name: 01_Checkpoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1195924972
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1195924971}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1035409819}
+  - {fileID: 445296028}
+  - {fileID: 478977859}
+  - {fileID: 1349869074}
+  - {fileID: 699516286}
+  - {fileID: 2043668970}
+  - {fileID: 1795487284}
+  - {fileID: 1784835066}
+  - {fileID: 1749490993}
+  - {fileID: 608617458}
+  - {fileID: 1117286370}
+  - {fileID: 453190798}
+  - {fileID: 1408497615}
+  - {fileID: 354313440}
+  - {fileID: 1813428873}
+  m_Father: {fileID: 2092339662}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1207594553
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1207594554}
+  - component: {fileID: 1207594556}
+  - component: {fileID: 1207594555}
+  m_Layer: 2
+  m_Name: BoostPad_Trigger_04
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1207594554
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207594553}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.17108907, z: -0, w: 0.9852556}
+  m_LocalPosition: {x: 12.227378, y: 6.7156315, z: -24.057148}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1481568355}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1207594555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207594553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26d9576cb8574ae4daa89bc406dd197c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceBoostPad
+  boostDuration: 1.5
+  boostImpulse: 6.2
+  retriggerCooldown: 0.65
+--- !u!65 &1207594556
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207594553}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 6.4, y: 3.2, z: 6.4}
+  m_Center: {x: 0, y: 0.8, z: 0}
+--- !u!1 &1218319133
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1218319134}
+  - component: {fileID: 1218319136}
+  - component: {fileID: 1218319135}
+  m_Layer: 2
+  m_Name: JumpRamp_Launch_03
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1218319134
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1218319133}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.36947265, z: -0, w: 0.92924166}
+  m_LocalPosition: {x: 27.760323, y: 5.1496773, z: 16.871403}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1457679474}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1218319135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1218319133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7778eacfba26584186f4704ffbeecbf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceJumpRamp
+  forwardLaunchImpulse: 3.2
+  upwardLaunchImpulse: 6.2
+  minRequiredSpeed: 3.2
+  retriggerCooldown: 0.85
+--- !u!65 &1218319136
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1218319133}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10.5, y: 3.8, z: 4.4}
+  m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!1 &1280431223
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1280431224}
+  - component: {fileID: 1280431226}
+  - component: {fileID: 1280431225}
+  m_Layer: 2
+  m_Name: BoostPad_Trigger_01
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1280431224
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1280431223}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.96955764, z: -0, w: -0.24486324}
+  m_LocalPosition: {x: -66.57331, y: 1.3216438, z: 46.49316}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1481568355}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1280431225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1280431223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26d9576cb8574ae4daa89bc406dd197c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceBoostPad
+  boostDuration: 1.5
+  boostImpulse: 6.2
+  retriggerCooldown: 0.65
+--- !u!65 &1280431226
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1280431223}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 6.4, y: 3.2, z: 6.4}
+  m_Center: {x: 0, y: 0.8, z: 0}
+--- !u!1 &1312645123
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1312645124}
+  - component: {fileID: 1312645125}
+  m_Layer: 0
+  m_Name: CaveInterior_Light_5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1312645124
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1312645123}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.66691, y: 11.63114, z: -48.627335}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 662245464}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!108 &1312645125
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1312645123}
+  m_Enabled: 1
+  serializedVersion: 12
+  m_Type: 2
+  m_Color: {r: 0.76, g: 0.64, b: 1, a: 1}
+  m_Intensity: 34
+  m_Range: 34
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!1 &1329691849
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1329691850}
+  - component: {fileID: 1329691852}
+  - component: {fileID: 1329691851}
+  m_Layer: 2
+  m_Name: BoostPad_Trigger_05
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1329691850
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1329691849}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7251125, z: -0, w: 0.6886304}
+  m_LocalPosition: {x: 29.12842, y: 0.38372803, z: 69.7033}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1481568355}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1329691851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1329691849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26d9576cb8574ae4daa89bc406dd197c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceBoostPad
+  boostDuration: 1.5
+  boostImpulse: 6.2
+  retriggerCooldown: 0.65
+--- !u!65 &1329691852
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1329691849}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 6.4, y: 3.2, z: 6.4}
+  m_Center: {x: 0, y: 0.8, z: 0}
+--- !u!1 &1349869073
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1349869074}
+  - component: {fileID: 1349869075}
+  - component: {fileID: 1349869076}
   m_Layer: 2
   m_Name: Checkpoint_03
   m_TagString: Untagged
@@ -4407,28 +3990,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1748713058
+--- !u!4 &1349869074
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1748713057}
+  m_GameObject: {fileID: 1349869073}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.9917104, z: -0, w: 0.12849322}
   m_LocalPosition: {x: -85.46616, y: 1.9002118, z: -6.9536324}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1132725790}
+  m_Father: {fileID: 1195924972}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1748713059
+--- !u!65 &1349869075
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1748713057}
+  m_GameObject: {fileID: 1349869073}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -4443,20 +4026,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 17.5, y: 4.4, z: 3.6}
   m_Center: {x: 0, y: 1.8, z: 0}
---- !u!114 &1748713060
+--- !u!114 &1349869076
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1748713057}
+  m_GameObject: {fileID: 1349869073}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
   checkpointIndex: 3
---- !u!1 &1748932884
+--- !u!1 &1408497614
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4464,9 +4047,470 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1748932885}
-  - component: {fileID: 1748932886}
-  - component: {fileID: 1748932887}
+  - component: {fileID: 1408497615}
+  - component: {fileID: 1408497616}
+  - component: {fileID: 1408497617}
+  m_Layer: 2
+  m_Name: Checkpoint_12
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1408497615
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1408497614}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.59227407, z: -0, w: 0.80573666}
+  m_LocalPosition: {x: 42.76319, y: 3.4926872, z: 25.094326}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1195924972}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1408497616
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1408497614}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 17.5, y: 4.4, z: 3.6}
+  m_Center: {x: 0, y: 1.8, z: 0}
+--- !u!114 &1408497617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1408497614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
+  checkpointIndex: 12
+--- !u!1 &1457679473
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1457679474}
+  m_Layer: 0
+  m_Name: 03_JumpRamps
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1457679474
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1457679473}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 972433585}
+  - {fileID: 1078738448}
+  - {fileID: 1218319134}
+  m_Father: {fileID: 2092339662}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1473410652
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1473410653}
+  m_Layer: 0
+  m_Name: GridSpawn_01
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1473410653
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1473410652}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7039299, z: -0, w: 0.7102695}
+  m_LocalPosition: {x: 2.3206053, y: 0.32902527, z: 67.45521}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1069989072}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1481568354
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1481568355}
+  m_Layer: 0
+  m_Name: 02_BoostPads
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1481568355
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481568354}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1280431224}
+  - {fileID: 145901213}
+  - {fileID: 37618516}
+  - {fileID: 1207594554}
+  - {fileID: 1329691850}
+  - {fileID: 1851562828}
+  m_Father: {fileID: 2092339662}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1634852650
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1634852651}
+  - component: {fileID: 1634852652}
+  m_Layer: 0
+  m_Name: CaveInterior_Light_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1634852651
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634852650}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 49.723717, y: 10.34474, z: -69.62647}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 662245464}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!108 &1634852652
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634852650}
+  m_Enabled: 1
+  serializedVersion: 12
+  m_Type: 2
+  m_Color: {r: 0.45, g: 0.9, b: 1, a: 1}
+  m_Intensity: 34
+  m_Range: 34
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!1 &1640204286
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1640204287}
+  - component: {fileID: 1640204288}
+  m_Layer: 0
+  m_Name: CaveInterior_Light_4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1640204287
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1640204286}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 18.48296, y: 11.636042, z: -63.465786}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 662245464}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!108 &1640204288
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1640204286}
+  m_Enabled: 1
+  serializedVersion: 12
+  m_Type: 2
+  m_Color: {r: 1, g: 0.9, b: 0.66, a: 1}
+  m_Intensity: 34
+  m_Range: 34
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!1 &1676248853
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1676248854}
+  m_Layer: 0
+  m_Name: GridSpawn_02
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1676248854
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1676248853}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7039299, z: -0, w: 0.7102695}
+  m_LocalPosition: {x: 2.3421237, y: 0.32756042, z: 69.85511}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1069989072}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1749490992
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1749490993}
+  - component: {fileID: 1749490994}
+  - component: {fileID: 1749490995}
+  m_Layer: 2
+  m_Name: Checkpoint_08
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1749490993
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1749490992}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.9583183, z: -0, w: -0.28570274}
+  m_LocalPosition: {x: 68.14842, y: 4.448536, z: -60.94871}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1195924972}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1749490994
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1749490992}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 17.5, y: 4.4, z: 3.6}
+  m_Center: {x: 0, y: 1.8, z: 0}
+--- !u!114 &1749490995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1749490992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
+  checkpointIndex: 8
+--- !u!1 &1784835065
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1784835066}
+  - component: {fileID: 1784835067}
+  - component: {fileID: 1784835068}
   m_Layer: 2
   m_Name: Checkpoint_07
   m_TagString: Untagged
@@ -4474,28 +4518,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1748932885
+--- !u!4 &1784835066
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1748932884}
+  m_GameObject: {fileID: 1784835065}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.8835839, z: -0, w: 0.46827292}
   m_LocalPosition: {x: 60.33861, y: 2.1742477, z: -22.694586}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1132725790}
+  m_Father: {fileID: 1195924972}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1748932886
+--- !u!65 &1784835067
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1748932884}
+  m_GameObject: {fileID: 1784835065}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -4510,20 +4554,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 17.5, y: 4.4, z: 3.6}
   m_Center: {x: 0, y: 1.8, z: 0}
---- !u!114 &1748932887
+--- !u!114 &1784835068
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1748932884}
+  m_GameObject: {fileID: 1784835065}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
   checkpointIndex: 7
---- !u!1 &1759949933
+--- !u!1 &1795487283
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4531,8 +4575,142 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1759949934}
-  - component: {fileID: 1759949935}
+  - component: {fileID: 1795487284}
+  - component: {fileID: 1795487285}
+  - component: {fileID: 1795487286}
+  m_Layer: 2
+  m_Name: Checkpoint_06
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1795487284
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1795487283}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.79844487, z: -0, w: 0.602068}
+  m_LocalPosition: {x: 18.994806, y: 1.4810743, z: -13.805118}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1195924972}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1795487285
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1795487283}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 17.5, y: 4.4, z: 3.6}
+  m_Center: {x: 0, y: 1.8, z: 0}
+--- !u!114 &1795487286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1795487283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
+  checkpointIndex: 6
+--- !u!1 &1813428870
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1813428873}
+  - component: {fileID: 1813428872}
+  - component: {fileID: 1813428871}
+  m_Layer: 2
+  m_Name: Checkpoint_14
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1813428871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1813428870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
+  checkpointIndex: 14
+--- !u!65 &1813428872
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1813428870}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 17.5, y: 4.4, z: 3.6}
+  m_Center: {x: 0, y: 1.8, z: 0}
+--- !u!4 &1813428873
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1813428870}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7085549, z: -0, w: 0.70565575}
+  m_LocalPosition: {x: 39.45839, y: 1.443367, z: 72.07717}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1195924972}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1819612398
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1819612399}
+  - component: {fileID: 1819612400}
   m_Layer: 0
   m_Name: Global Volume (PlushCircuit URP)
   m_TagString: Untagged
@@ -4540,28 +4718,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1759949934
+--- !u!4 &1819612399
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1759949933}
+  m_GameObject: {fileID: 1819612398}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1214772985}
+  m_Father: {fileID: 662245464}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1759949935
+--- !u!114 &1819612400
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1759949933}
+  m_GameObject: {fileID: 1819612398}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
@@ -4572,7 +4750,7 @@ MonoBehaviour:
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: ea38116d935981647a85109c1916a3d0, type: 2}
---- !u!1 &1850135140
+--- !u!1 &1851562827
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4580,38 +4758,38 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1850135141}
-  - component: {fileID: 1850135143}
-  - component: {fileID: 1850135142}
+  - component: {fileID: 1851562828}
+  - component: {fileID: 1851562830}
+  - component: {fileID: 1851562829}
   m_Layer: 2
-  m_Name: BoostPad_Trigger_03
+  m_Name: BoostPad_Trigger_06
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1850135141
+--- !u!4 &1851562828
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1850135140}
+  m_GameObject: {fileID: 1851562827}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.8964962, z: -0, w: 0.4430515}
-  m_LocalPosition: {x: 3.9391112, y: 0.47132158, z: -5.311058}
+  m_LocalRotation: {x: -0, y: -0.71282715, z: -0, w: 0.7013398}
+  m_LocalPosition: {x: 12.762303, y: 0.38609314, z: 73.07855}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1673317720}
+  m_Father: {fileID: 1481568355}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1850135142
+--- !u!114 &1851562829
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1850135140}
+  m_GameObject: {fileID: 1851562827}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 26d9576cb8574ae4daa89bc406dd197c, type: 3}
@@ -4620,13 +4798,13 @@ MonoBehaviour:
   boostDuration: 1.5
   boostImpulse: 6.2
   retriggerCooldown: 0.65
---- !u!65 &1850135143
+--- !u!65 &1851562830
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1850135140}
+  m_GameObject: {fileID: 1851562827}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -4641,7 +4819,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 6.4, y: 3.2, z: 6.4}
   m_Center: {x: 0, y: 0.8, z: 0}
---- !u!1 &1920991729
+--- !u!1 &1882405067
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4649,303 +4827,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1920991730}
-  - component: {fileID: 1920991732}
-  - component: {fileID: 1920991731}
-  m_Layer: 2
-  m_Name: BoostPad_Trigger_02
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1920991730
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920991729}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.56417114, z: -0, w: 0.8256579}
-  m_LocalPosition: {x: -55.633297, y: 0.7868042, z: -23.960566}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1673317720}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1920991731
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920991729}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26d9576cb8574ae4daa89bc406dd197c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceBoostPad
-  boostDuration: 1.5
-  boostImpulse: 6.2
-  retriggerCooldown: 0.65
---- !u!65 &1920991732
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920991729}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 6.4, y: 3.2, z: 6.4}
-  m_Center: {x: 0, y: 0.8, z: 0}
---- !u!1 &1929246229
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1929246230}
-  - component: {fileID: 1929246231}
-  - component: {fileID: 1929246232}
-  m_Layer: 2
-  m_Name: Checkpoint_00
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1929246230
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1929246229}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7020624, z: -0, w: 0.7121154}
-  m_LocalPosition: {x: -3.4481294, y: 1.4456024, z: 71.12768}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1132725790}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1929246231
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1929246229}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 17.5, y: 4.4, z: 3.6}
-  m_Center: {x: 0, y: 1.8, z: 0}
---- !u!114 &1929246232
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1929246229}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
-  checkpointIndex: 0
---- !u!1 &1950679687
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1950679688}
-  - component: {fileID: 1950679690}
-  - component: {fileID: 1950679689}
-  m_Layer: 2
-  m_Name: JumpRamp_Launch_02
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1950679688
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1950679687}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.16069694, z: -0, w: 0.9870038}
-  m_LocalPosition: {x: 13.762442, y: 7.9199963, z: -19.636524}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1501310959}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1950679689
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1950679687}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c7778eacfba26584186f4704ffbeecbf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceJumpRamp
-  forwardLaunchImpulse: 4
-  upwardLaunchImpulse: 6.8
-  minRequiredSpeed: 3.2
-  retriggerCooldown: 0.85
---- !u!65 &1950679690
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1950679687}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 10.5, y: 3.8, z: 4.4}
-  m_Center: {x: 0, y: 0.9, z: 0}
---- !u!1 &1959919574
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1959919575}
-  - component: {fileID: 1959919576}
-  - component: {fileID: 1959919577}
-  m_Layer: 2
-  m_Name: Checkpoint_04
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1959919575
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1959919574}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.5175087, z: -0, w: 0.85567796}
-  m_LocalPosition: {x: -52.460445, y: 1.8358955, z: -22.52455}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1132725790}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1959919576
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1959919574}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 17.5, y: 4.4, z: 3.6}
-  m_Center: {x: 0, y: 1.8, z: 0}
---- !u!114 &1959919577
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1959919574}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
-  checkpointIndex: 4
---- !u!1 &1975615787
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1975615788}
+  - component: {fileID: 1882405068}
   m_Layer: 0
-  m_Name: GridSpawn_05
+  m_Name: GridSpawn_06
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1975615788
+--- !u!4 &1882405068
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1975615787}
+  m_GameObject: {fileID: 1882405067}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.70719516, z: -0, w: 0.70701844}
-  m_LocalPosition: {x: 6.9946947, y: 0.3290558, z: 67.43326}
+  m_LocalPosition: {x: 6.9940953, y: 0.32791138, z: 69.83326}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2010760669}
+  m_Father: {fileID: 1069989072}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2010760668
+--- !u!1 &1886333145
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4953,36 +4858,112 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2010760669}
+  - component: {fileID: 1886333146}
   m_Layer: 0
-  m_Name: 00_GridSpawns
+  m_Name: GridSpawn_08
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2010760669
+--- !u!4 &1886333146
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2010760668}
+  m_GameObject: {fileID: 1886333145}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0.70719516, z: -0, w: 0.70701844}
+  m_LocalPosition: {x: 6.992896, y: 0.32561493, z: 74.633255}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 671005206}
-  - {fileID: 1582280751}
-  - {fileID: 1747202620}
-  - {fileID: 129572299}
-  - {fileID: 1975615788}
-  - {fileID: 1284459076}
-  - {fileID: 802690380}
-  - {fileID: 839389250}
-  m_Father: {fileID: 1739047184}
+  m_Children: []
+  m_Father: {fileID: 1069989072}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &1924463041
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 435943948}
+  m_Material: {fileID: 13400000, guid: 8f4993c8b544ff04db2bfcdf223f8856, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 7685780227360755423, guid: 00cafa6fddd929d43bacda4234eb8c1b, type: 3}
+--- !u!1 &1933120700
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1933120701}
+  m_Layer: 0
+  m_Name: GridSpawn_04
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1933120701
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1933120700}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.7039299, z: -0, w: 0.7102695}
+  m_LocalPosition: {x: 2.385161, y: 0.3246231, z: 74.654915}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1069989072}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1964086407
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1964086408}
+  m_Layer: 0
+  m_Name: GridSpawn_07
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1964086408
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1964086407}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.70719516, z: -0, w: 0.70701844}
+  m_LocalPosition: {x: 6.9934955, y: 0.32675934, z: 72.23325}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1069989072}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2039035877
 GameObject:
@@ -5150,7 +5131,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2059197641
+--- !u!1 &2043668969
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5158,53 +5139,38 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2059197642}
-  - component: {fileID: 2059197644}
-  - component: {fileID: 2059197643}
+  - component: {fileID: 2043668970}
+  - component: {fileID: 2043668971}
+  - component: {fileID: 2043668972}
   m_Layer: 2
-  m_Name: BoostPad_Trigger_06
+  m_Name: Checkpoint_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2059197642
+--- !u!4 &2043668970
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2059197641}
+  m_GameObject: {fileID: 2043668969}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.71282715, z: -0, w: 0.7013398}
-  m_LocalPosition: {x: 12.762303, y: 0.38609314, z: 73.07855}
+  m_LocalRotation: {x: -0, y: 0.6712521, z: -0, w: 0.7412292}
+  m_LocalPosition: {x: -18.85025, y: 1.6648135, z: 4.650852}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1673317720}
+  m_Father: {fileID: 1195924972}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2059197643
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2059197641}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26d9576cb8574ae4daa89bc406dd197c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceBoostPad
-  boostDuration: 1.5
-  boostImpulse: 6.2
-  retriggerCooldown: 0.65
---- !u!65 &2059197644
+--- !u!65 &2043668971
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2059197641}
+  m_GameObject: {fileID: 2043668969}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -5217,9 +5183,22 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 6.4, y: 3.2, z: 6.4}
-  m_Center: {x: 0, y: 0.8, z: 0}
---- !u!1 &2068450160
+  m_Size: {x: 17.5, y: 4.4, z: 3.6}
+  m_Center: {x: 0, y: 1.8, z: 0}
+--- !u!114 &2043668972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2043668969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab40c3f76f90694d95b03424a9b5513, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceCheckpoint
+  checkpointIndex: 5
+--- !u!1 &2048508614
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5227,99 +5206,120 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2068450161}
-  - component: {fileID: 2068450162}
+  - component: {fileID: 2048508615}
   m_Layer: 0
-  m_Name: CaveInterior_Light_1
+  m_Name: GridSpawn_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2068450161
+--- !u!4 &2048508615
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2068450160}
+  m_GameObject: {fileID: 2048508614}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 68.14842, y: 9.048536, z: -60.94871}
+  m_LocalRotation: {x: -0, y: -0.70719516, z: -0, w: 0.70701844}
+  m_LocalPosition: {x: 6.9946947, y: 0.3290558, z: 67.43326}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1214772985}
+  m_Father: {fileID: 1069989072}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!108 &2068450162
-Light:
+--- !u!1 &2092339660
+GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2068450160}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2092339662}
+  - component: {fileID: 2092339661}
+  m_Layer: 0
+  m_Name: PlushCircuit_Systems
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2092339661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2092339660}
   m_Enabled: 1
-  serializedVersion: 12
-  m_Type: 2
-  m_Color: {r: 1, g: 0.88, b: 0.64, a: 1}
-  m_Intensity: 34
-  m_Range: 34
-  m_SpotAngle: 30
-  m_InnerSpotAngle: 21.80208
-  m_CookieSize2D: {x: 0.5, y: 0.5}
-  m_Shadows:
-    m_Type: 0
-    m_Resolution: -1
-    m_CustomResolution: -1
-    m_Strength: 1
-    m_Bias: 0.05
-    m_NormalBias: 0.4
-    m_NearPlane: 0.2
-    m_CullingMatrixOverride:
-      e00: 1
-      e01: 0
-      e02: 0
-      e03: 0
-      e10: 0
-      e11: 1
-      e12: 0
-      e13: 0
-      e20: 0
-      e21: 0
-      e22: 1
-      e23: 0
-      e30: 0
-      e31: 0
-      e32: 0
-      e33: 1
-    m_UseCullingMatrixOverride: 0
-  m_Cookie: {fileID: 0}
-  m_DrawHalo: 0
-  m_Flare: {fileID: 0}
-  m_RenderMode: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingLayerMask: 1
-  m_Lightmapping: 4
-  m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
-  m_ColorTemperature: 6570
-  m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_UseBoundingSphereOverride: 0
-  m_UseViewFrustumForShadowCasterCull: 1
-  m_ForceVisible: 0
-  m_ShadowRadius: 0
-  m_ShadowAngle: 0
-  m_LightUnit: 1
-  m_LuxAtDistance: 1
-  m_EnableSpotReflector: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d2a36505a51c3c479eb933a0e9fbe9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlushWorld.Racing.RaceManager
+  miniBikePrefab: {fileID: 8685097772286796999, guid: d362faf71c0655a4da79db0725975aed, type: 3}
+  kartPrefab: {fileID: 2747541466580985414, guid: 1c259ff1de6c9624e9b235181add4a19, type: 3}
+  fallbackGiraPrefab: {fileID: 3550444966791738618, guid: 8df11affe9dcc3d48b3f29d2dafbc5ce, type: 3}
+  gridSpawns:
+  - {fileID: 1473410653}
+  - {fileID: 1676248854}
+  - {fileID: 175444977}
+  - {fileID: 1933120701}
+  - {fileID: 2048508615}
+  - {fileID: 1882405068}
+  - {fileID: 1964086408}
+  - {fileID: 1886333146}
+  checkpoints:
+  - {fileID: 1035409821}
+  - {fileID: 445296030}
+  - {fileID: 478977861}
+  - {fileID: 1349869076}
+  - {fileID: 699516288}
+  - {fileID: 2043668972}
+  - {fileID: 1795487286}
+  - {fileID: 1784835068}
+  - {fileID: 1749490995}
+  - {fileID: 608617460}
+  - {fileID: 1117286372}
+  - {fileID: 453190800}
+  - {fileID: 1408497617}
+  - {fileID: 354313442}
+  - {fileID: 1813428871}
+  startArchRenderer: {fileID: 435943945}
+  hudFont: {fileID: 11400000, guid: 5ae6b4b5d21d1ce439585ad730b44ad4, type: 2}
+  panelCardboardSprite: {fileID: 21300000, guid: b6a83d4df47320842ae3cd29d1fc4956, type: 3}
+  panelCreamSprite: {fileID: 21300000, guid: 069d03a16041b5c4981febc78e4f616d, type: 3}
+  totalLaps: 2
+  countdownDuration: 3.5
+  postFirstFinishWaitSeconds: 10
+  resultsDisplaySeconds: 4.5
+  fallOutMinY: -10
+  upsideDownRespawnDelay: 2.5
+--- !u!4 &2092339662
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2092339660}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1069989072}
+  - {fileID: 1195924972}
+  - {fileID: 1481568355}
+  - {fileID: 1457679474}
+  - {fileID: 662245464}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 2039035882}
-  - {fileID: 370332745}
-  - {fileID: 1739047184}
+  - {fileID: 435943944}
+  - {fileID: 2092339662}

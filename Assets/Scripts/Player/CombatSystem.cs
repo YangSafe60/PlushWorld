@@ -208,6 +208,7 @@ namespace PlushWorld.Combat
 
                 case AttackPhase.Active:
                     DriveAttackPose(_currentAttack.attackType, AttackPhase.Active);
+                    PerformActiveMeleeSweep();
                     if (_phaseElapsed >= _currentAttack.activeDuration)
                     {
                         EnterRecoveryPhase();
@@ -241,6 +242,34 @@ namespace PlushWorld.Combat
             if (_ragdoll != null && _ragdoll.HipsRb != null)
             {
                 AudioManager.Instance?.PlayPunchSwing(_ragdoll.HipsRb.position);
+            }
+        }
+
+        private readonly Collider[] _sweepBuffer = new Collider[24];
+
+        private void PerformActiveMeleeSweep()
+        {
+            if (_currentAttack == null || _ragdoll == null || _ragdoll.HipsRb == null) return;
+            BodyPartType strikePart = GetStrikingPart(_currentAttack.attackType);
+            if (!_detectors.TryGetValue(strikePart, out HitboxDetector detector) || detector == null) return;
+
+            Vector3 probePos = detector.transform.position + _strikeDirection * 0.28f;
+            float radius = _currentAttack.attackType == AttackType.Headbutt ? 0.62f : 0.54f;
+
+            int count = Physics.OverlapSphereNonAlloc(probePos, radius, _sweepBuffer, ~0, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+            {
+                Collider col = _sweepBuffer[i];
+                if (col == null) continue;
+                if (_ragdoll.ContainsOwnCollider(col) || col.transform.root == transform.root) continue;
+
+                // Only sweep other players or dynamic Rigidbodies (never static walls/floors)
+                ActiveRagdollController otherRag = col.GetComponentInParent<ActiveRagdollController>();
+                Rigidbody otherRb = col.attachedRigidbody;
+                if (otherRag == null && (otherRb == null || otherRb.isKinematic)) continue;
+
+                Vector3 hitPt = col.ClosestPoint(probePos);
+                detector.TryDeliverStrikeHit(col, otherRb, hitPt, -_strikeDirection, _currentAttack.minImpactSpeed + 2.5f);
             }
         }
 

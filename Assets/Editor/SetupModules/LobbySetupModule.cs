@@ -233,6 +233,9 @@ namespace PlushWorld.Editor.SetupModules
             // 16a. Stitched-cardboard ESC Pause Menu (CONTINUAR / SAIR PARA O MENU)
             SetupLobbyPauseMenu(uiRoot, fontAsset);
 
+            // 16a-2. Diegetic Phone Controller QR Code Wall Panel (`plushworld.local` + LAN IP QR Code)
+            SetupLobbyPhoneQrBoard(mapRoot, uiRoot, fontAsset);
+
             // 16b. Build/Update Plush_MiniBike Prefab and place EXACTLY ONE bike in a free open corner of the Lobby
             SetupLobbyMiniBike(scene, mapRoot, floorBounds, arenaBounds, shelfBounds, fontAsset, ignoreRaycastLayer);
 
@@ -2248,6 +2251,115 @@ namespace PlushWorld.Editor.SetupModules
                 fontAsset);
         }
 
+        private static void SetupLobbyPhoneQrBoard(GameObject mapRoot, Transform uiRoot, TMP_FontAsset fontAsset)
+        {
+            // Diegetic wall panel on the South wall right beside Vestiário (zero HUD clutter!)
+            Transform vestRoot = FindDescendant(mapRoot.transform, "Vestiario_Station");
+            Vector3 boardPos = vestRoot != null
+                ? new Vector3(vestRoot.position.x - 4.4f, 2.35f, vestRoot.position.z - Mathf.Sign(vestRoot.position.z) * 0.28f)
+                : new Vector3(6.2f, 2.35f, 13.45f);
+            Vector3 inwardDir = boardPos.z > 0f ? Vector3.back : Vector3.forward;
+            Quaternion boardRot = Quaternion.LookRotation(-inwardDir, Vector3.up);
+
+            GameObject boardGo = new GameObject("LobbyPhoneQrPanel", typeof(RectTransform), typeof(Canvas));
+            boardGo.transform.SetParent(uiRoot, false);
+            boardGo.transform.SetPositionAndRotation(boardPos, boardRot);
+
+            Canvas canvas = boardGo.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.WorldSpace;
+            canvas.sortingOrder = 10;
+
+            RectTransform rt = boardGo.GetComponent<RectTransform>();
+            rt.sizeDelta = new Vector2(420f, 520f);
+            rt.localScale = Vector3.one * 0.0046f;
+
+            // Warm stitched cardboard frame background
+            GameObject bgGo = new GameObject("Panel_Bg", typeof(RectTransform), typeof(Image));
+            bgGo.transform.SetParent(boardGo.transform, false);
+            RectTransform bgrt = bgGo.GetComponent<RectTransform>();
+            bgrt.anchorMin = Vector2.zero;
+            bgrt.anchorMax = Vector2.one;
+            bgrt.offsetMin = Vector2.zero;
+            bgrt.offsetMax = Vector2.zero;
+            Image bgImg = bgGo.GetComponent<Image>();
+            bgImg.color = new Color(0.96f, 0.91f, 0.82f, 1f);
+
+            // Dark wooden border
+            Outline ol = bgGo.AddComponent<Outline>();
+            ol.effectColor = new Color(0.24f, 0.16f, 0.10f, 1f);
+            ol.effectDistance = new Vector2(8f, -8f);
+
+            // Header bar
+            GameObject hdrGo = new GameObject("Header", typeof(RectTransform), typeof(Image));
+            hdrGo.transform.SetParent(bgGo.transform, false);
+            RectTransform hrt = hdrGo.GetComponent<RectTransform>();
+            hrt.anchorMin = new Vector2(0f, 1f);
+            hrt.anchorMax = new Vector2(1f, 1f);
+            hrt.pivot = new Vector2(0.5f, 1f);
+            hrt.sizeDelta = new Vector2(0f, 68f);
+            hdrGo.GetComponent<Image>().color = new Color(0.18f, 0.48f, 0.76f, 1f);
+
+            CreateBoardTmp("Header_Text", "JOGAR NO TELEMÓVEL", hdrGo.transform, Vector2.zero, new Vector2(390f, 54f), Color.white, 26f, fontAsset);
+
+            // QR Code RawImage centered
+            GameObject qrGo = new GameObject("QR_RawImage", typeof(RectTransform), typeof(RawImage));
+            qrGo.transform.SetParent(bgGo.transform, false);
+            RectTransform qrt = qrGo.GetComponent<RectTransform>();
+            qrt.anchorMin = new Vector2(0.5f, 0.5f);
+            qrt.anchorMax = new Vector2(0.5f, 0.5f);
+            qrt.anchoredPosition = new Vector2(0f, 22f);
+            qrt.sizeDelta = new Vector2(260f, 260f);
+            RawImage qrRaw = qrGo.GetComponent<RawImage>();
+            qrRaw.color = Color.white;
+
+            // Domain URL (`plushworld.local`), Direct IP & Phone Count
+            TMP_Text domainTmp = CreateBoardTmp("Domain_Text", "plushworld.local", bgGo.transform, new Vector2(0f, -142f), new Vector2(390f, 44f), new Color(0.16f, 0.10f, 0.06f, 1f), 32f, fontAsset);
+            TMP_Text ipTmp = CreateBoardTmp("Ip_Text", "http://192.168.x.x", bgGo.transform, new Vector2(0f, -182f), new Vector2(390f, 30f), new Color(0.35f, 0.25f, 0.18f, 1f), 20f, fontAsset);
+            TMP_Text countTmp = CreateBoardTmp("Count_Text", "TELEMÓVEIS: 0", bgGo.transform, new Vector2(0f, -218f), new Vector2(390f, 34f), new Color(0.18f, 0.52f, 0.24f, 1f), 22f, fontAsset);
+
+            // Wire the 5 playable character prefabs cleanly for local phone guest spawning
+            GameObject[] charPrefabs =
+            {
+                AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Characters/NetworkGira_ActiveRagdoll.prefab"),
+                AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Characters/Bento_Bear.prefab"),
+                AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Characters/Dino_Rex.prefab"),
+                AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Characters/Pipoca_Bunny.prefab"),
+                AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Characters/Tico_Elephant.prefab"),
+            };
+
+            LobbyPhoneQrPanel qrPanel = boardGo.AddComponent<LobbyPhoneQrPanel>();
+            qrPanel.Configure(qrRaw, domainTmp, ipTmp, countTmp, charPrefabs);
+        }
+
+        private static TMP_Text CreateBoardTmp(
+            string name,
+            string text,
+            Transform parent,
+            Vector2 anchoredPos,
+            Vector2 size,
+            Color color,
+            float fontSize,
+            TMP_FontAsset fontAsset)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
+            go.transform.SetParent(parent, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = anchoredPos;
+            rt.sizeDelta = size;
+
+            TextMeshProUGUI tmp = go.GetComponent<TextMeshProUGUI>();
+            if (fontAsset != null) tmp.font = fontAsset;
+            tmp.text = text;
+            tmp.color = color;
+            tmp.fontSize = fontSize;
+            tmp.fontStyle = FontStyles.Bold;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.raycastTarget = false;
+            return tmp;
+        }
+
         // -------------------------------------------------------------------
         // 16b. Plush_MiniBike Prefab Builder + Single Parked Lobby Instance
         // -------------------------------------------------------------------
@@ -2605,11 +2717,11 @@ namespace PlushWorld.Editor.SetupModules
             TMP_FontAsset fontAsset,
             int ignoreRaycastLayer)
         {
-            GameObject bikePrefab = BuildOrUpdateMiniBikePrefab(fontAsset, ignoreRaycastLayer);
-            GameObject kartPrefab = BuildOrUpdateKartPrefab(fontAsset, ignoreRaycastLayer);
-            if (bikePrefab == null && kartPrefab == null) return;
+            // Keep Plush_MiniBike & Plush_Kart prefabs built & up-to-date for Map_PlushCircuit!
+            BuildOrUpdateMiniBikePrefab(fontAsset, ignoreRaycastLayer);
+            BuildOrUpdateKartPrefab(fontAsset, ignoreRaycastLayer);
 
-            // Strict idempotency: remove ANY existing MiniBikeController in the scene so strictly 1 Bike + 1 Kart exist!
+            // Remove any vehicle instances from the Lobby scene (vehicles belong exclusively to Map_PlushCircuit)
             foreach (GameObject root in scene.GetRootGameObjects())
             {
                 foreach (MiniBikeController existing in root.GetComponentsInChildren<MiniBikeController>(true))
@@ -2620,54 +2732,8 @@ namespace PlushWorld.Editor.SetupModules
                     }
                 }
             }
-
-            // Park cleanly in the wide-open North-West corner of the Lobby:
-            // Well inside walls (X in [-16..+16], Z in [-14..+14]), far from East conveyor (X=+13.4),
-            // far from center arena pads 1..8 (X in [-6.7..+8.3], Z in [-6.8..+5.2]),
-            // far from South FoamPit/Stations (Z > +5.9), and cleanly clear of StartPlatform (Z > -7.6) & North Shelf (X > -7.6).
-            Transform bikeAnchor = FindDescendant(mapRoot.transform, "Anchor_BikePark");
-            Transform kartAnchor = FindDescendant(mapRoot.transform, "Anchor_KartPark");
-            Transform portalAnchor = FindDescendant(mapRoot.transform, "Anchor_DragPortal");
-
-            Vector3 parkPos = bikeAnchor != null
-                ? new Vector3(bikeAnchor.position.x, floorBounds.max.y + 0.02f, bikeAnchor.position.z)
-                : new Vector3(-10.8f, floorBounds.max.y + 0.02f, -10.2f);
-            Vector3 lookTarget = portalAnchor != null ? portalAnchor.position : arenaBounds.center;
-            Vector3 lookToArena = new Vector3(lookTarget.x - parkPos.x, 0f, lookTarget.z - parkPos.z);
-            Quaternion parkRot = lookToArena.sqrMagnitude > 1e-4f
-                ? Quaternion.LookRotation(lookToArena.normalized, Vector3.up)
-                : Quaternion.Euler(0f, 90f, 0f);
-
-            if (bikePrefab != null)
-            {
-                GameObject bikeInstance = (GameObject)PrefabUtility.InstantiatePrefab(bikePrefab, scene);
-                bikeInstance.name = "Plush_MiniBike";
-                bikeInstance.transform.SetPositionAndRotation(parkPos, parkRot);
-                bikeInstance.transform.localScale = Vector3.one;
-                Debug.Log($"[LobbyIntegrator] Placed single Plush_MiniBike cleanly at {parkPos} (rotY={parkRot.eulerAngles.y:F1}°).");
-            }
-
-            if (kartPrefab != null)
-            {
-                Vector3 kartPos;
-                Quaternion kartRot = parkRot;
-                if (kartAnchor != null)
-                {
-                    kartPos = new Vector3(kartAnchor.position.x, floorBounds.max.y + 0.02f, kartAnchor.position.z);
-                    Vector3 kDir = new Vector3(lookTarget.x - kartPos.x, 0f, lookTarget.z - kartPos.z);
-                    if (kDir.sqrMagnitude > 1e-4f) kartRot = Quaternion.LookRotation(kDir.normalized, Vector3.up);
-                }
-                else
-                {
-                    Vector3 sideOffset = (parkRot * Vector3.right) * 2.6f;
-                    kartPos = new Vector3(parkPos.x + sideOffset.x, floorBounds.max.y + 0.02f, parkPos.z + sideOffset.z);
-                }
-                GameObject kartInstance = (GameObject)PrefabUtility.InstantiatePrefab(kartPrefab, scene);
-                kartInstance.name = "Plush_Kart";
-                kartInstance.transform.SetPositionAndRotation(kartPos, kartRot);
-                kartInstance.transform.localScale = Vector3.one;
-                Debug.Log($"[LobbyIntegrator] Placed single Plush_Kart cleanly beside MiniBike at {kartPos} (rotY={parkRot.eulerAngles.y:F1}°).");
-            }
+            _ = mapRoot; _ = floorBounds; _ = arenaBounds; _ = shelfBounds;
+            Debug.Log("[LobbyIntegrator] Vehicles kept out of Lobby (MiniBike & Kart prefabs preserved for Map_PlushCircuit).");
         }
 
         private static void UpgradeMiniBikeMaterialsToUrp(GameObject bikeRoot)

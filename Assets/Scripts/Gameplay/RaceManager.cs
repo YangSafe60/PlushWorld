@@ -103,12 +103,25 @@ namespace PlushWorld.Racing
 
         // Runtime HUD references
         private Canvas _hudCanvas;
+        private GameObject _singleHudRoot;
         private TMP_Text _positionText;
         private TMP_Text _lapText;
         private TMP_Text _timerText;
         private TMP_Text _speedText;
         private Image _boostFillImage;
         private TMP_Text _boostHintText;
+
+        private sealed class SplitRacerHudSlot
+        {
+            public RectTransform ViewportRoot;
+            public RectTransform TopLeftCard;
+            public RectTransform BottomRightCard;
+            public TMP_Text PosLapText;
+            public TMP_Text SpeedText;
+            public Image BoostFill;
+        }
+        private readonly SplitRacerHudSlot[] _splitHudSlots = new SplitRacerHudSlot[4];
+        public int ActiveSplitHudCount { get; private set; }
         private GameObject _centerBannerRoot;
         private TMP_Text _centerBannerText;
         private GameObject _resultsRoot;
@@ -177,8 +190,8 @@ namespace PlushWorld.Racing
             List<ActiveRagdollController> players = new List<ActiveRagdollController>(
                 FindObjectsByType<ActiveRagdollController>(FindObjectsSortMode.None));
 
-            // Solo direct Play Mode fallback (if Map_PlushCircuit is tested directly without entering via Lobby)
-            if (players.Count == 0 && fallbackGiraPrefab != null)
+            // Solo direct Play Mode fallback (skip in Phone Party Mode where PC has NO local player!)
+            if (players.Count == 0 && !GameSessionConfig.IsPhonePartyMode && fallbackGiraPrefab != null)
             {
                 Vector3 fallbackPos = GetGridSpawnPosition(0);
                 Quaternion fallbackRot = GetGridSpawnRotation(0);
@@ -202,18 +215,23 @@ namespace PlushWorld.Racing
                 if (rider == null) continue;
 
                 NetworkPlushPlayer netPlayer = rider.GetComponent<NetworkPlushPlayer>();
-                int slot = netPlayer != null ? netPlayer.PlayerSlot.Value : i;
+                PlushWorld.Input.PhonePlayerInputProvider phonePlayer = rider.GetComponent<PlushWorld.Input.PhonePlayerInputProvider>();
+                int slot = netPlayer != null
+                    ? netPlayer.PlayerSlot.Value
+                    : (phonePlayer != null ? phonePlayer.PlayerSlot : i);
                 string displayName = netPlayer != null
                     ? netPlayer.DisplayName
-                    : SessionLaunchConfig.GetSavedPlayerName();
+                    : (phonePlayer != null ? phonePlayer.DisplayName : SessionLaunchConfig.GetSavedPlayerName());
 
                 bool isLocal = IsLocalPlayer(rider);
                 Vector3 spawnPos = GetGridSpawnPosition(slot);
                 Quaternion spawnRot = GetGridSpawnRotation(slot);
 
-                int vehicleIdx = (netPlayer != null && netPlayer.IsSpawned)
-                    ? netPlayer.VehicleIndex.Value
-                    : OnlineSessionController.GetSavedVehicleIndex();
+                int vehicleIdx = phonePlayer != null
+                    ? phonePlayer.PreferredVehicleIndex
+                    : ((netPlayer != null && netPlayer.IsSpawned)
+                        ? netPlayer.VehicleIndex.Value
+                        : OnlineSessionController.GetSavedVehicleIndex());
                 bool useKart = vehicleIdx == 1 && kartPrefab != null;
                 GameObject chosenPrefab = useKart ? kartPrefab : miniBikePrefab;
 
@@ -374,6 +392,14 @@ namespace PlushWorld.Racing
                     r.UpsideDownTimer = 0f;
                     RespawnRacerAtLastCheckpoint(r);
                 }
+            }
+        }
+
+        public void RespawnRacerAtLastCheckpoint(MiniBikeController bike)
+        {
+            if (bike != null && _byBike.TryGetValue(bike, out RacerEntry entry))
+            {
+                RespawnRacerAtLastCheckpoint(entry);
             }
         }
 
@@ -688,8 +714,18 @@ namespace PlushWorld.Racing
             Color creamBg = new Color(0.98f, 0.95f, 0.88f, 0.96f);
             Color darkBrown = new Color(0.24f, 0.15f, 0.08f, 1f);
 
+            // Single-screen HUD group (hidden in Phone Party Split-Screen where each player gets their own viewport HUD!)
+            GameObject singleRootGo = new GameObject("SinglePlayer_HUD_Group", typeof(RectTransform));
+            singleRootGo.transform.SetParent(canvasGo.transform, false);
+            RectTransform srt = singleRootGo.GetComponent<RectTransform>();
+            srt.anchorMin = Vector2.zero;
+            srt.anchorMax = Vector2.one;
+            srt.offsetMin = Vector2.zero;
+            srt.offsetMax = Vector2.zero;
+            _singleHudRoot = singleRootGo;
+
             // 1. TOP-LEFT: Position + Lap Card (clear below NetworkLobbyUI top bar!)
-            RectTransform tlPanel = CreateHudPanel(canvasGo.transform, "HUD_PositionLap",
+            RectTransform tlPanel = CreateHudPanel(singleRootGo.transform, "HUD_PositionLap",
                 new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
                 new Vector2(28f, -74f), new Vector2(320f, 146f), panelCardboardSprite, cardboardBg);
 
@@ -703,7 +739,7 @@ namespace PlushWorld.Racing
                 new Vector2(0f, 0.06f), new Vector2(1f, 0.42f), TextAlignmentOptions.Center);
 
             // 2. TOP-RIGHT: Race Timer Card (clear below NetworkLobbyUI scoreboard!)
-            RectTransform trPanel = CreateHudPanel(canvasGo.transform, "HUD_Timer",
+            RectTransform trPanel = CreateHudPanel(singleRootGo.transform, "HUD_Timer",
                 new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f),
                 new Vector2(-28f, -74f), new Vector2(276f, 96f), panelCardboardSprite, cardboardBg);
 
@@ -715,7 +751,7 @@ namespace PlushWorld.Racing
                 Vector2.zero, Vector2.one, TextAlignmentOptions.Center);
 
             // 3. BOTTOM-RIGHT: Speed + Boost Charge Bar Card (clear above bottom hint bar!)
-            RectTransform brPanel = CreateHudPanel(canvasGo.transform, "HUD_SpeedBoost",
+            RectTransform brPanel = CreateHudPanel(singleRootGo.transform, "HUD_SpeedBoost",
                 new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f),
                 new Vector2(-28f, 74f), new Vector2(330f, 146f), panelCardboardSprite, cardboardBg);
 
@@ -751,6 +787,9 @@ namespace PlushWorld.Racing
 
             _boostHintText = CreateHudText(brInner, "BoostHint", "DRIFT", 17, new Color(0.32f, 0.22f, 0.14f, 1f),
                 new Vector2(0f, 0.06f), new Vector2(1f, 0.26f), TextAlignmentOptions.Center);
+
+            // 3b. Split-Screen Per-Viewport HUD Slots (1..4 players in Phone Party Mode!)
+            BuildSplitScreenHudSlots(canvasGo.transform, cardboardBg, creamBg, darkBrown);
 
             // 4. CENTER BANNER: Handled cleanly by unified PlushBannerHUD (zero dark background boxes!)
             _centerBannerRoot = null;
@@ -797,11 +836,155 @@ namespace PlushWorld.Racing
             _resultsRoot.SetActive(true);
         }
 
+        private void BuildSplitScreenHudSlots(Transform canvasParent, Color cardboardBg, Color creamBg, Color darkBrown)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                GameObject vpGo = new GameObject($"SplitHUD_P{i + 1}", typeof(RectTransform));
+                vpGo.transform.SetParent(canvasParent, false);
+                RectTransform vpRt = vpGo.GetComponent<RectTransform>();
+                vpRt.anchorMin = Vector2.zero;
+                vpRt.anchorMax = Vector2.one;
+                vpRt.offsetMin = Vector2.zero;
+                vpRt.offsetMax = Vector2.zero;
+
+                // Compact Top-Left: Position & Lap
+                RectTransform tl = CreateHudPanel(vpRt, "PosLapCard",
+                    new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
+                    new Vector2(16f, -16f), new Vector2(235f, 78f), panelCardboardSprite, cardboardBg);
+                RectTransform tlIn = CreateHudPanel(tl, "Inner",
+                    Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f),
+                    Vector2.zero, new Vector2(-16f, -16f), panelCreamSprite, creamBg);
+                TMP_Text posLapTmp = CreateHudText(tlIn, "PosLapText", "1.º  •  VOLTA 1/2", 24, darkBrown,
+                    Vector2.zero, Vector2.one, TextAlignmentOptions.Center);
+
+                // Compact Bottom-Right: Speedometer + Drift/Boost bar
+                RectTransform br = CreateHudPanel(vpRt, "SpeedCard",
+                    new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f),
+                    new Vector2(-16f, 16f), new Vector2(245f, 102f), panelCardboardSprite, cardboardBg);
+                RectTransform brIn = CreateHudPanel(br, "Inner",
+                    Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f),
+                    Vector2.zero, new Vector2(-16f, -16f), panelCreamSprite, creamBg);
+                TMP_Text spdTmp = CreateHudText(brIn, "SpeedText", "0 KM/H", 30, darkBrown,
+                    new Vector2(0f, 0.42f), new Vector2(1f, 0.96f), TextAlignmentOptions.Center);
+
+                GameObject bg = new GameObject("BoostBg", typeof(RectTransform), typeof(Image));
+                bg.transform.SetParent(brIn, false);
+                RectTransform bgrt = bg.GetComponent<RectTransform>();
+                bgrt.anchorMin = new Vector2(0.08f, 0.14f);
+                bgrt.anchorMax = new Vector2(0.92f, 0.36f);
+                bgrt.offsetMin = Vector2.zero;
+                bgrt.offsetMax = Vector2.zero;
+                bg.GetComponent<Image>().color = new Color(0.22f, 0.24f, 0.30f, 0.9f);
+
+                GameObject fill = new GameObject("BoostFill", typeof(RectTransform), typeof(Image));
+                fill.transform.SetParent(bg.transform, false);
+                RectTransform frt = fill.GetComponent<RectTransform>();
+                frt.anchorMin = Vector2.zero;
+                frt.anchorMax = Vector2.one;
+                frt.offsetMin = new Vector2(2f, 2f);
+                frt.offsetMax = new Vector2(-2f, -2f);
+                Image fillImg = fill.GetComponent<Image>();
+                fillImg.type = Image.Type.Filled;
+                fillImg.fillMethod = Image.FillMethod.Horizontal;
+                fillImg.fillAmount = 0f;
+                fillImg.color = MiniBikeController.DriftColorCharging;
+
+                vpGo.SetActive(false);
+                _splitHudSlots[i] = new SplitRacerHudSlot
+                {
+                    ViewportRoot = vpRt,
+                    TopLeftCard = tl,
+                    BottomRightCard = br,
+                    PosLapText = posLapTmp,
+                    SpeedText = spdTmp,
+                    BoostFill = fillImg
+                };
+            }
+        }
+
+        private void UpdateSplitScreenHud(List<RacerEntry> standings)
+        {
+            if (_singleHudRoot != null && _singleHudRoot.activeSelf) _singleHudRoot.SetActive(false);
+
+            int count = Mathf.Min(_racers.Count, 4);
+            ActiveSplitHudCount = count;
+            float cardScale = count <= 1 ? 1.0f : 0.72f;
+
+            for (int i = 0; i < 4; i++)
+            {
+                SplitRacerHudSlot slot = _splitHudSlots[i];
+                if (slot == null || slot.ViewportRoot == null) continue;
+
+                bool active = i < count;
+                if (slot.ViewportRoot.gameObject.activeSelf != active)
+                {
+                    slot.ViewportRoot.gameObject.SetActive(active);
+                }
+                if (!active) continue;
+
+                // Anchor strictly to this player's exact Split-Screen Camera.rect!
+                Rect vp = SplitScreenCameraManager.GetViewportRect(i, count);
+                slot.ViewportRoot.anchorMin = new Vector2(vp.xMin, vp.yMin);
+                slot.ViewportRoot.anchorMax = new Vector2(vp.xMax, vp.yMax);
+                slot.ViewportRoot.offsetMin = Vector2.zero;
+                slot.ViewportRoot.offsetMax = Vector2.zero;
+
+                slot.TopLeftCard.localScale = Vector3.one * cardScale;
+                slot.BottomRightCard.localScale = Vector3.one * cardScale;
+
+                RacerEntry racer = _racers[i];
+                int rank = Mathf.Max(1, standings.IndexOf(racer) + 1);
+                int lap = Mathf.Min(racer.CurrentLap, totalLaps);
+                slot.PosLapText.text = $"{rank}.º  •  VOLTA {lap}/{totalLaps}";
+
+                if (racer.Bike != null)
+                {
+                    MiniBikeController bike = racer.Bike;
+                    slot.SpeedText.text = $"{Mathf.RoundToInt(bike.SpeedKmh)} KM/H";
+                    if (bike.IsBoosting)
+                    {
+                        slot.BoostFill.fillAmount = 1f;
+                        int bTier = bike.ActiveBoostTier;
+                        slot.BoostFill.color = bTier > 0
+                            ? MiniBikeController.GetDriftTierColor(bTier)
+                            : new Color(0.18f, 0.90f, 1.0f, 1f);
+                    }
+                    else if (bike.IsDrifting)
+                    {
+                        slot.BoostFill.fillAmount = bike.DriftChargeNormalized;
+                        slot.BoostFill.color = MiniBikeController.GetDriftTierColor(bike.DriftTier);
+                    }
+                    else
+                    {
+                        slot.BoostFill.fillAmount = 0f;
+                        slot.BoostFill.color = MiniBikeController.DriftColorCharging;
+                    }
+                }
+            }
+        }
+
         private void UpdateHudValues()
         {
-            if (LocalRacer == null) return;
-
             List<RacerEntry> standings = GetSortedStandings();
+
+            if (GameSessionConfig.IsPhonePartyMode)
+            {
+                UpdateSplitScreenHud(standings);
+                return;
+            }
+
+            if (_singleHudRoot != null && !_singleHudRoot.activeSelf) _singleHudRoot.SetActive(true);
+            for (int i = 0; i < 4; i++)
+            {
+                if (_splitHudSlots[i]?.ViewportRoot != null && _splitHudSlots[i].ViewportRoot.gameObject.activeSelf)
+                {
+                    _splitHudSlots[i].ViewportRoot.gameObject.SetActive(false);
+                }
+            }
+            ActiveSplitHudCount = 0;
+
+            if (LocalRacer == null) return;
             int rank = Mathf.Max(1, standings.IndexOf(LocalRacer) + 1);
             int total = Mathf.Max(1, standings.Count);
 
